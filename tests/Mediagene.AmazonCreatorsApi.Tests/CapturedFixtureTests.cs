@@ -89,6 +89,27 @@ public sealed class CapturedFixtureTests
     }
 
     [Fact]
+    public void GetBrowseNodesDecodesLeafNodeAndPartialError()
+    {
+        var response = Decode("responses/captured/get-browse-nodes.json", CreatorsApiJsonContext.Default.GetBrowseNodesResponseContent);
+
+        var node = Assert.Single(response.BrowseNodesResult!.BrowseNodes!);
+        Assert.Equal("10210363051", node.Id);
+        Assert.Equal("ダウンジャケット", node.DisplayName);
+        Assert.False(node.IsRoot);
+        // 末端のノードは children を頼んでも返らず、salesRank も付かない。
+        Assert.Null(node.Children);
+        Assert.Null(node.SalesRank);
+        Assert.Equal("ファッション", node.Ancestor!.Ancestor!.Ancestor!.Ancestor!.Ancestor!.Ancestor!.DisplayName);
+        Assert.Null(node.Ancestor.Ancestor.Ancestor.Ancestor.Ancestor.Ancestor.Ancestor);
+
+        // 存在しない ID は要求全体を失敗させず、200 の errors に入る。
+        var error = Assert.Single(response.Errors!);
+        Assert.Equal("InvalidParameterValue", error.Code);
+        Assert.Contains("9223372036854775807", error.Message!, StringComparison.Ordinal);
+    }
+
+    [Fact]
     public void BrowseNodeIdValidationErrorHasNoFieldList()
     {
         var error = Decode("errors/validation-browse-node-ids.json", CreatorsApiJsonContext.Default.ValidationExceptionResponseContent);

@@ -1,0 +1,48 @@
+{
+  "browseNodesResult": {
+    "browseNodes": [
+      {
+        "ancestor": {
+          "ancestor": {
+            "ancestor": {
+              "ancestor": {
+                "ancestor": {
+                  "ancestor": {
+                    "contextFreeName": "ファッション",
+                    "displayName": "ファッション",
+                    "id": "2229202051"
+                  },
+                  "contextFreeName": "ファッション",
+                  "displayName": "カテゴリー別",
+                  "id": "2229203051"
+                },
+                "contextFreeName": "スポーツウェア",
+                "displayName": "スポーツウェア",
+                "id": "10353087051"
+              },
+              "contextFreeName": "ハイキング・アウトドアウェア",
+              "displayName": "アウトドア",
+              "id": "2188999051"
+            },
+            "contextFreeName": "メンズアウトドアウェア",
+            "displayName": "メンズ",
+            "id": "2131621051"
+          },
+          "contextFreeName": "メンズアウトドアジャケット",
+          "displayName": "アウトドアジャケット",
+          "id": "2131626051"
+        },
+        "contextFreeName": "メンズアウトドアダウンジャケット",
+        "displayName": "ダウンジャケット",
+        "id": "10210363051",
+        "isRoot": false
+      }
+    ]
+  },
+  "errors": [
+    {
+      "code": "InvalidParameterValue",
+      "message": "The BrowseNodeId 9223372036854775807 provided in the request is invalid."
+    }
+  ]
+}
