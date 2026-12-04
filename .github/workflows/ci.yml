@@ -30,7 +30,7 @@ jobs:
       - name: Build
         run: dotnet build AmazonCreatorsAPIClient.slnx --no-restore -c Release
       - name: Test
-        run: dotnet test AmazonCreatorsAPIClient.slnx --no-build -c Release
+        run: dotnet test --solution AmazonCreatorsAPIClient.slnx --no-build -c Release
 
   spec:
     runs-on: ubuntu-latest
