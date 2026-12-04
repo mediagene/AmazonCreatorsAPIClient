@@ -1,0 +1,6 @@
+{
+  "type": "ResourceNotFoundException",
+  "message": "The requested resource was not found.",
+  "resourceId": "B000000099",
+  "resourceType": "Item"
+}

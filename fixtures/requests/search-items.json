@@ -1,0 +1,16 @@
+{
+  "partnerTag": "example-22",
+  "keywords": "ワイヤレスイヤホン",
+  "searchIndex": "Electronics",
+  "itemCount": 10,
+  "itemPage": 1,
+  "sortBy": "Price:LowToHigh",
+  "minSavingPercent": 20,
+  "deliveryFlags": ["Prime"],
+  "resources": [
+    "itemInfo.title",
+    "customerReviews.starRating",
+    "offersV2.listings.price",
+    "searchRefinements"
+  ]
+}

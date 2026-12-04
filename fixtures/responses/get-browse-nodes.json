@@ -1,0 +1,26 @@
+{
+  "browseNodesResult": {
+    "browseNodes": [
+      {
+        "id": "1000000001",
+        "displayName": "イヤホン・ヘッドホン",
+        "contextFreeName": "イヤホン・ヘッドホン",
+        "isRoot": false,
+        "salesRank": 3,
+        "ancestor": {
+          "id": "1000000000",
+          "displayName": "オーディオ",
+          "contextFreeName": "オーディオ",
+          "ancestor": { "id": "100", "displayName": "家電＆カメラ", "contextFreeName": "家電＆カメラ" }
+        },
+        "children": [
+          { "id": "1000000002", "displayName": "ワイヤレスイヤホン", "contextFreeName": "ワイヤレスイヤホン" },
+          { "id": "1000000003", "displayName": "有線イヤホン", "contextFreeName": "有線イヤホン" }
+        ]
+      }
+    ]
+  },
+  "errors": [
+    { "code": "InvalidParameterValue", "message": "The BrowseNodeId 1000000099 provided in the request is invalid." }
+  ]
+}

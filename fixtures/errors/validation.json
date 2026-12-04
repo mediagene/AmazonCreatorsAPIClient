@@ -1,0 +1,8 @@
+{
+  "type": "ValidationException",
+  "message": "1 validation error detected",
+  "reason": "FieldValidationFailed",
+  "fieldList": [
+    { "name": "itemIds", "message": "Member must have length less than or equal to 10" }
+  ]
+}

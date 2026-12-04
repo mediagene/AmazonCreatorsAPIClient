@@ -1,0 +1,5 @@
+{
+  "type": "AccessDeniedException",
+  "message": "The associate is not eligible to access the API.",
+  "reason": "AssociateNotEligible"
+}
