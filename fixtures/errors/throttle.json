@@ -1,0 +1,5 @@
+{
+  "type": "ThrottleException",
+  "message": "Rate exceeded",
+  "retryAfterSeconds": 3
+}

@@ -39,3 +39,14 @@ jobs:
       - uses: actions/checkout@v7
       - name: Validate OpenAPI document
         run: pipx run openapi-spec-validator spec/creatorsapi.yaml
+
+  codegen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Check generated C# is up to date
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install --quiet pyyaml
+          .venv/bin/python -I tools/codegen/generate.py --check

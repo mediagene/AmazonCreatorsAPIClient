@@ -1,0 +1,12 @@
+{
+  "partnerTag": "example-22",
+  "itemIds": ["B000000001", "B000000002"],
+  "condition": "New",
+  "resources": [
+    "images.primary.medium",
+    "itemInfo.title",
+    "offersV2.listings.price",
+    "offersV2.listings.availability",
+    "offersV2.listings.dealDetails"
+  ]
+}
