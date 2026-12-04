@@ -1,3 +1,4 @@
+using System.Diagnostics.CodeAnalysis;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 
@@ -11,6 +12,7 @@ namespace Mediagene.AmazonCreatorsApi;
 /// C# の <c>enum</c> ではなく文字列を包んだ値型で表す。既知の値は静的プロパティとして持つ。
 /// </remarks>
 /// <typeparam name="TSelf">実装する型自身。</typeparam>
+[SuppressMessage("Naming", "CA1711:Identifiers should not have incorrect suffix", Justification = "「開いた列挙 (open enum)」は仕様の x-open-enum と Swift 側 OpenEnum に揃えた用語であり、意図した命名。")]
 public interface IOpenEnum<TSelf>
     where TSelf : struct, IOpenEnum<TSelf>
 {
