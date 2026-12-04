@@ -1,7 +1,7 @@
 namespace Mediagene.AmazonCreatorsApi;
 
 /// <summary>
-/// SDK 自体の情報。モデルとクライアント本体は後続の変更で追加する。
+/// SDK 自体の情報。
 /// </summary>
 public static class CreatorsApiInfo
 {
@@ -10,4 +10,7 @@ public static class CreatorsApiInfo
 
     /// <summary>API のベース URL。</summary>
     public static readonly Uri DefaultBaseAddress = new("https://creatorsapi.amazon");
+
+    /// <summary>送信する User-Agent。</summary>
+    public const string UserAgent = "Mediagene.AmazonCreatorsApi/" + SdkVersion;
 }
