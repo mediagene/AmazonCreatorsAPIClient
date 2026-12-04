@@ -1,0 +1,78 @@
+{
+  "itemsResult": {
+    "items": [
+      {
+        "asin": "B000000001",
+        "detailPageURL": "https://www.amazon.co.jp/dp/B000000001?tag=example-22",
+        "parentASIN": "B000000000",
+        "images": {
+          "primary": {
+            "medium": { "url": "https://m.media-amazon.com/images/I/example._SL160_.jpg", "height": 160, "width": 120 },
+            "hiRes": null
+          }
+        },
+        "itemInfo": {
+          "title": { "displayValue": "サンプル商品", "label": "Title", "locale": "ja_JP" },
+          "features": { "displayValues": ["特徴 1", "特徴 2"], "label": "Features", "locale": "ja_JP" }
+        },
+        "browseNodeInfo": {
+          "browseNodes": [
+            {
+              "id": "3",
+              "displayName": "子カテゴリ",
+              "contextFreeName": "子カテゴリ",
+              "isRoot": false,
+              "salesRank": 42,
+              "ancestor": {
+                "id": "2",
+                "displayName": "親カテゴリ",
+                "ancestor": { "id": "1", "displayName": "ルート" }
+              }
+            }
+          ]
+        },
+        "offersV2": {
+          "listings": [
+            {
+              "availability": { "type": "IN_STOCK", "message": "在庫あり。", "minOrderQuantity": 1, "maxOrderQuantity": 10 },
+              "condition": { "value": "New", "subCondition": "New" },
+              "dealDetails": {
+                "accessType": "PRIME_EXCLUSIVE",
+                "badge": "プライム会員限定",
+                "startTime": "2026-12-01T00:00:00Z",
+                "endTime": "2026-12-02T23:59:59Z",
+                "percentClaimed": 37
+              },
+              "isBuyBoxWinner": true,
+              "loyaltyPoints": { "points": 30 },
+              "merchantInfo": { "id": "AN1VRQENFRJN5", "name": "Amazon.co.jp" },
+              "price": {
+                "money": { "amount": 2980, "currency": "JPY", "displayAmount": "￥2,980" },
+                "savingBasis": {
+                  "money": { "amount": 3980, "currency": "JPY", "displayAmount": "￥3,980" },
+                  "savingBasisType": "LIST_PRICE",
+                  "savingBasisTypeLabel": "参考価格"
+                },
+                "savings": {
+                  "money": { "amount": 1000, "currency": "JPY", "displayAmount": "￥1,000" },
+                  "percentage": 25
+                }
+              },
+              "type": "LIGHTNING_DEAL",
+              "violatesMAP": false
+            },
+            {
+              "availability": { "type": "BACKORDERED" },
+              "condition": { "value": "Used", "subCondition": "VeryGood" },
+              "isBuyBoxWinner": false,
+              "futureField": { "anything": true }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "errors": [
+    { "code": "ItemNotAccessible", "message": "The ItemId B000000002 is not accessible through the Creators API." }
+  ]
+}
