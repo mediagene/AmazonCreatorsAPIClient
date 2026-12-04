@@ -100,8 +100,9 @@ public sealed class CapturedFixtureTests
         // 末端のノードは children を頼んでも返らず、salesRank も付かない。
         Assert.Null(node.Children);
         Assert.Null(node.SalesRank);
-        Assert.Equal("ファッション", node.Ancestor!.Ancestor!.Ancestor!.Ancestor!.Ancestor!.Ancestor!.DisplayName);
-        Assert.Null(node.Ancestor.Ancestor.Ancestor.Ancestor.Ancestor.Ancestor.Ancestor);
+        var root = node.Ancestor!.Ancestor!.Ancestor!.Ancestor!.Ancestor!.Ancestor!;
+        Assert.Equal("ファッション", root.DisplayName);
+        Assert.Null(root.Ancestor);
 
         // 存在しない ID は要求全体を失敗させず、200 の errors に入る。
         var error = Assert.Single(response.Errors!);
