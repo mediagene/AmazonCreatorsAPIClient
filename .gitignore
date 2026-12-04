@@ -432,3 +432,6 @@ FodyWeavers.xsd
 # Python
 .venv/
 __pycache__/
+
+# tools/capture/capture.sh の既定の出力先（実応答。コミットしない）
+captures/
