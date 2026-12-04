@@ -1,4 +1,4 @@
-"""spec/creatorsapi.yaml から Swift と C# のモデル・開いた列挙・操作定義を生成する。
+"""spec/creatorsapi.yaml から C# のモデル・開いた列挙・操作定義と、Swift の生成器入力を作る。
 
     python3 -I tools/codegen/generate.py                          # C# を src/ に書く
     python3 -I tools/codegen/generate.py --productkit ../ProductKit           # Swift とフィクスチャも書く
@@ -10,12 +10,15 @@
 - 列挙は x-open-enum を前提に、未知の値でもデコードが失敗しない「開いた列挙」にする。
 - required は要求側（リクエスト本文から到達できるスキーマ）だけで守る。応答側は
   Resources の指定次第で何が欠けるか分からないので、すべて省略可能にする。
-- 名前は JSON のキーをそのまま使う（Swift）か、先頭を大文字にする（C#）。
+- C# の名前は JSON のキーの先頭を大文字にする。
+- Swift のモデルとクライアントは apple/swift-openapi-generator（ProductKit のビルドプラグイン）が
+  作る。ここでは派生 spec（openapi.yaml）、生成器の設定、開いた列挙（Enums.swift）だけを書く。
 """
 
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import re
 import sys
@@ -27,6 +30,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SPEC = ROOT / "spec" / "creatorsapi.yaml"
 CSHARP_OUT = ROOT / "src" / "Mediagene.AmazonCreatorsApi" / "Generated"
 CSHARP_NS = "Mediagene.AmazonCreatorsApi"
+SWIFT_MODULE = "AmazonCreatorsAPI"
 
 SWIFT_KEYWORDS = {
     "any", "as", "associatedtype", "break", "case", "catch", "class", "continue", "default", "defer",
@@ -128,24 +132,6 @@ def swift_doc(text: str | None, indent: str) -> str:
     return "".join(f"{indent}/// {line}\n" for line in text.splitlines())
 
 
-def swift_type(prop: dict) -> str:
-    prop, _ = unwrap(prop)
-    if "$ref" in prop:
-        return ref_name(prop["$ref"])
-    t = prop.get("type")
-    if t == "string":
-        return "String"
-    if t == "boolean":
-        return "Bool"
-    if t == "integer":
-        return "Int64" if prop.get("format") == "int64" else "Int"
-    if t == "number":
-        return "Double"
-    if t == "array":
-        return f"[{swift_type(prop['items'])}]"
-    if t == "object" and "additionalProperties" in prop:
-        return f"[String: {swift_type(prop['additionalProperties'])}]"
-    raise ValueError(f"Swift に写せない型: {prop}")
 
 
 def swift_enum(name: str, schema: dict) -> str:
@@ -174,89 +160,52 @@ def swift_str(v: str) -> str:
     return '"' + v.replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
-def swift_recursive(schemas: dict) -> set[str]:
-    """配列を経由せずに自分自身へ戻るスキーマ。Swift の struct では表せない。"""
-    def direct_refs(schema: dict) -> list[str]:
-        refs = []
-        for prop in schema.get("properties", {}).values():
-            inner, _ = unwrap(prop)
-            if "$ref" in inner:
-                refs.append(ref_name(inner["$ref"]))
-        return refs
-
-    out = set()
-    for start in schemas:
-        stack, seen = list(direct_refs(schemas[start])), set()
-        while stack:
-            n = stack.pop()
-            if n == start:
-                out.add(start)
-                break
-            if n in seen:
-                continue
-            seen.add(n)
-            stack.extend(direct_refs(schemas[n]))
-    return out
 
 
-def swift_struct(name: str, schema: dict, honor_required: bool, recursive: bool = False) -> str:
-    props = schema.get("properties", {})
-    required = set(schema.get("required", [])) if honor_required else set()
-    lines = [swift_doc(schema.get("description"), "")]
-    if recursive:
-        lines.append("/// 自分自身を入れ子に持つため struct ではなく不変のクラスにしている。\n")
-        lines.append(f"public final class {name}: Codable, Hashable, Sendable {{\n")
-    else:
-        lines.append(f"public struct {name}: Codable, Hashable, Sendable {{\n")
-    decl = "let" if recursive else "var"
-    fields = []
-    for key, prop in props.items():
-        _, desc = unwrap(prop)
-        opt = key not in required
-        t = swift_type(prop)
-        fields.append((key, t, opt))
-        lines.append(swift_doc(desc, "    "))
-        lines.append(f"    public {decl} {swift_ident(key)}: {t}{'?' if opt else ''}\n")
-    ordered = [f for f in fields if not f[2]] + [f for f in fields if f[2]]
-    params = ",\n".join(f"        {swift_ident(k)}: {t}{'? = nil' if o else ''}" for k, t, o in ordered)
-    lines.append("\n    public init(" + ("\n" + params + "\n    " if params else "") + ") {\n")
-    for k, _, _ in fields:
-        lines.append(f"        self.{k} = {swift_ident(k)}\n")
-    lines.append("    }\n")
-    if recursive:
-        eq = " && ".join(f"lhs.{k} == rhs.{k}" for k, _, _ in fields) or "true"
-        lines.append(f"\n    public static func == (lhs: {name}, rhs: {name}) -> Bool {{\n        {eq}\n    }}\n")
-        lines.append("\n    public func hash(into hasher: inout Hasher) {\n")
-        for k, _, _ in fields:
-            lines.append(f"        hasher.combine({k})\n")
-        lines.append("    }\n")
-    lines.append("}\n")
-    return "".join(lines)
 
 
-def swift_operations(ops: list[dict]) -> str:
-    out = []
-    for o in ops:
-        out.append(f"extension CreatorsOperation where Request == {o['request']}, Response == {o['response']} {{\n")
-        out.append(swift_doc(o["description"], "    "))
-        out.append(f"    public static var {o['id']}: Self {{\n")
-        out.append(f"        Self(name: {swift_str(o['id'])}, method: {swift_str(o['method'])}, path: {swift_str(o['path'])})\n")
-        out.append("    }\n}\n\n")
-    return "".join(out).rstrip() + "\n"
 
 
-def generate_swift(spec: dict, spec_hash: str) -> dict[str, str]:
-    schemas = spec["components"]["schemas"]
+
+
+def swift_spec(spec: dict, spec_hash: str) -> str:
+    """swift-openapi-generator に渡す派生 spec。
+
+    生成器は required をそのまま非 Optional に写すので、応答側の required を外して
+    「応答はすべて省略可能」という方針を守る。開いた列挙は typeOverrides で差し替えるため、
+    enum の定義はそのまま残してよい。
+    """
+    derived = copy.deepcopy(spec)
     req = request_reachable(spec)
-    h = header("//", spec_hash)
+    for name, schema in derived["components"]["schemas"].items():
+        if name not in req:
+            schema.pop("required", None)
+    body = yaml.safe_dump(derived, sort_keys=False, allow_unicode=True, width=1000)
+    return header("#", spec_hash) + body
+
+
+def swift_generator_config(spec: dict, spec_hash: str) -> str:
+    schemas = spec["components"]["schemas"]
+    overrides = "".join(f"    {n}: {SWIFT_MODULE}.{n}\n" for n, s in schemas.items() if "enum" in s)
+    return (header("#", spec_hash)
+            + "generate:\n  - types\n  - client\n"
+            + "accessModifier: public\n"
+            + "namingStrategy: idiomatic\n"
+            + "# 開いた列挙は Generated/Enums.swift の OpenEnum 型に差し替える。\n"
+            + "typeOverrides:\n  schemas:\n" + overrides)
+
+
+def generate_swift(spec: dict, spec_hash: str) -> tuple[dict[str, str], dict[str, str]]:
+    """(Generated/ に置くファイル, ターゲット直下に置くプラグイン入力) を返す。"""
+    schemas = spec["components"]["schemas"]
     enums = [swift_enum(n, s) for n, s in schemas.items() if "enum" in s]
-    rec = swift_recursive(schemas)
-    models = [swift_struct(n, s, n in req, n in rec) for n, s in schemas.items() if "enum" not in s]
-    return {
-        "Enums.swift": h + "\n" + "\n".join(enums),
-        "Models.swift": h + "\n" + "\n".join(models),
-        "Operations.swift": h + "\n" + swift_operations(operations(spec)),
+    generated = {"Enums.swift": header("//", spec_hash) + "\n" + "\n".join(enums)}
+    plugin_inputs = {
+        "openapi.yaml": swift_spec(spec, spec_hash),
+        "openapi-generator-config.yaml": swift_generator_config(spec, spec_hash),
     }
+    return generated, plugin_inputs
+
 
 
 # ---------------------------------------------------------------- C#
@@ -376,7 +325,7 @@ def generate_csharp(spec: dict, spec_hash: str) -> dict[str, str]:
 
 # ---------------------------------------------------------------- 入出力
 
-def write_all(files: dict[str, str], out: Path, check: bool) -> bool:
+def write_all(files: dict[str, str], out: Path, check: bool, exclusive: bool = True) -> bool:
     ok = True
     for name, text in files.items():
         path = out / name
@@ -387,7 +336,7 @@ def write_all(files: dict[str, str], out: Path, check: bool) -> bool:
         else:
             out.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding="utf-8")
-    if check:
+    if check and exclusive:
         stale = {p.name for p in out.glob("*") if p.is_file()} - set(files) if out.exists() else set()
         for s in sorted(stale):
             print(f"不要なファイル: {out / s}", file=sys.stderr)
@@ -434,7 +383,10 @@ def main() -> int:
     ok = write_all(generate_csharp(spec, spec_hash), args.csharp_out, args.check)
     if args.productkit:
         pk = args.productkit
-        ok &= write_all(generate_swift(spec, spec_hash), pk / "Sources" / "AmazonCreatorsAPI" / "Generated", args.check)
+        generated, plugin_inputs = generate_swift(spec, spec_hash)
+        target = pk / "Sources" / SWIFT_MODULE
+        ok &= write_all(generated, target / "Generated", args.check)
+        ok &= write_all(plugin_inputs, target, args.check, exclusive=False)
         ok &= sync_fixtures(ROOT / "fixtures", pk / "Tests" / "AmazonCreatorsAPITests" / "Fixtures", args.check)
     if args.check:
         print("一致" if ok else "再生成が必要", file=sys.stderr if not ok else sys.stdout)
