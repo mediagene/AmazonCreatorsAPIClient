@@ -1,3 +1,5 @@
+using Xunit;
+
 namespace Mediagene.AmazonCreatorsApi.Tests;
 
 public sealed class ScaffoldTests
