@@ -1,0 +1,35 @@
+{
+  "variationsResult": {
+    "items": [
+      {
+        "asin": "B000000021",
+        "parentASIN": "B000000020",
+        "itemInfo": { "title": { "displayValue": "T シャツ（白、M）" } },
+        "variationAttributes": [
+          { "name": "color_name", "value": "白" },
+          { "name": "size_name", "value": "M" }
+        ]
+      },
+      {
+        "asin": "B000000022",
+        "parentASIN": "B000000020",
+        "variationAttributes": [
+          { "name": "color_name", "value": "黒" },
+          { "name": "size_name", "value": "L" }
+        ]
+      }
+    ],
+    "variationSummary": {
+      "pageCount": 3,
+      "variationCount": 12,
+      "price": {
+        "lowestPrice": { "amount": 1980, "currency": "JPY", "displayAmount": "￥1,980" },
+        "highestPrice": { "amount": 2480, "currency": "JPY", "displayAmount": "￥2,480" }
+      },
+      "variationDimensions": [
+        { "name": "color_name", "displayName": "色", "locale": "ja_JP", "values": ["白", "黒"] },
+        { "name": "size_name", "displayName": "サイズ", "locale": "ja_JP", "values": ["S", "M", "L"] }
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "partnerTag": "example-22",
+  "asin": "B000000020",
+  "condition": "Any",
+  "variationCount": 5,
+  "variationPage": 1,
+  "resources": [
+    "itemInfo.title",
+    "variationSummary.price.lowestPrice",
+    "variationSummary.price.highestPrice",
+    "variationSummary.variationDimension"
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "partnerTag": "example-22",
+  "browseNodeIds": ["1000000001", "1000000099"],
+  "languagesOfPreference": ["ja_JP"],
+  "resources": ["browseNodes.ancestor", "browseNodes.children"]
+}

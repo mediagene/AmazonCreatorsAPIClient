@@ -1,0 +1,43 @@
+{
+  "searchResult": {
+    "totalResultCount": 123,
+    "searchURL": "https://www.amazon.co.jp/s?k=example&tag=example-22",
+    "items": [
+      {
+        "asin": "B000000011",
+        "detailPageURL": "https://www.amazon.co.jp/dp/B000000011?tag=example-22",
+        "itemInfo": { "title": { "displayValue": "イヤホン A", "label": "Title", "locale": "ja_JP" } },
+        "customerReviews": { "count": 1520, "starRating": { "value": 4.3 } },
+        "offersV2": {
+          "listings": [
+            {
+              "price": {
+                "money": { "amount": 3480, "currency": "JPY", "displayAmount": "￥3,480" },
+                "savings": { "money": { "amount": 1520, "currency": "JPY", "displayAmount": "￥1,520" }, "percentage": 30 }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "asin": "B000000012",
+        "itemInfo": { "title": { "displayValue": "イヤホン B" } },
+        "score": 0.87
+      }
+    ],
+    "searchRefinements": {
+      "searchIndex": {
+        "id": "SearchIndex",
+        "displayName": "カテゴリー",
+        "bins": [
+          { "id": "Electronics", "displayName": "家電＆カメラ" },
+          { "id": "Computers", "displayName": "パソコン・周辺機器" }
+        ]
+      },
+      "otherRefinements": [
+        { "id": "Brand", "displayName": "ブランド", "bins": [{ "id": "Example", "displayName": "Example" }] }
+      ]
+    },
+    "futureField": { "nested": true }
+  }
+}
