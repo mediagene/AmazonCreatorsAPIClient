@@ -1,0 +1,53 @@
+name: Release
+
+# v0.1.0 のようなタグを push すると、nuget.org へ Mediagene.AmazonCreatorsApi を公開する。
+# API キーは使わず、nuget.org の Trusted Publishing（OIDC で 1 時間だけ有効なキーを受け取る）を使う。
+# nuget.org 側に「所有者 mediagene / リポジトリ AmazonCreatorsAPIClient / ワークフロー release.yml /
+# 環境 nuget」のポリシーを作り、リポジトリ変数 NUGET_USER に nuget.org のユーザー名を入れておくこと。
+
+on:
+  push:
+    tags: ['v[0-9]+.[0-9]+.[0-9]+*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # 環境に承認者を設定すれば、公開の直前に人の承認を挟める。
+    environment: nuget
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+      - name: Check that the tag matches the package version
+        run: python3 -I tools/release/check_version.py "${GITHUB_REF_NAME#v}"
+      - name: Restore
+        run: dotnet restore AmazonCreatorsAPIClient.slnx
+      - name: Build
+        run: dotnet build AmazonCreatorsAPIClient.slnx --no-restore -c Release -p:ContinuousIntegrationBuild=true
+      - name: Test
+        run: dotnet test --solution AmazonCreatorsAPIClient.slnx --no-build -c Release
+      - name: Pack
+        run: dotnet pack src/Mediagene.AmazonCreatorsApi/Mediagene.AmazonCreatorsApi.csproj --no-build -c Release -o artifacts
+      - name: NuGet login
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ vars.NUGET_USER }}
+      - name: Push
+        run: >
+          dotnet nuget push artifacts/*.nupkg
+          --api-key "${{ steps.login.outputs.NUGET_API_KEY }}"
+          --source https://api.nuget.org/v3/index.json
+          --skip-duplicate

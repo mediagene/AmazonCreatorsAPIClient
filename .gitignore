@@ -435,3 +435,6 @@ __pycache__/
 
 # tools/capture/capture.sh の既定の出力先（実応答。コミットしない）
 captures/
+
+# リリース用のスクリプトは追跡する（上の [Rr]elease/ はビルド出力向け）
+!tools/release/

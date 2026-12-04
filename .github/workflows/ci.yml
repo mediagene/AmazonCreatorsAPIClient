@@ -31,6 +31,9 @@ jobs:
         run: dotnet build AmazonCreatorsAPIClient.slnx --no-restore -c Release
       - name: Test
         run: dotnet test --solution AmazonCreatorsAPIClient.slnx --no-build -c Release
+      - name: Pack
+        if: runner.os == 'Linux'
+        run: dotnet pack src/Mediagene.AmazonCreatorsApi/Mediagene.AmazonCreatorsApi.csproj --no-build -c Release -o artifacts
 
   spec:
     runs-on: ubuntu-latest
