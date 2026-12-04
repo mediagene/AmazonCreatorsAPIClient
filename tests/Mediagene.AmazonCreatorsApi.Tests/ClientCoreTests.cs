@@ -242,18 +242,26 @@ public sealed class RetryAndRateLimitTests
     public async Task CancellationStopsTheRetryWait()
     {
         var api = Stubs.Api(new StubReply(HttpStatusCode.InternalServerError, Stubs.InternalError));
+        var waiting = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var clock = new SdkClock(() => DateTimeOffset.UtcNow, async (_, cancellationToken) =>
+        {
+            waiting.TrySetResult();
+            await Task.Delay(Timeout.InfiniteTimeSpan, cancellationToken);
+        });
         using var client = new CreatorsApiClient(
             new CreatorsApiOptions { RequestsPerSecond = null },
             new StaticCredentialProvider(new CreatorsApiCredentials("id", "secret", CredentialVersion.LwaFarEast)),
             null,
             api,
             Stubs.Tokens(),
-            SdkClock.System);
+            clock);
         using var cancellation = CancellationTokenSource.CreateLinkedTokenSource(Ct);
-        cancellation.CancelAfter(TimeSpan.FromMilliseconds(200));
 
-        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => client.GetItemsAsync(Stubs.SampleRequest, cancellation.Token));
+        var call = client.GetItemsAsync(Stubs.SampleRequest, cancellation.Token);
+        await waiting.Task.WaitAsync(Ct);
+        await cancellation.CancelAsync();
 
+        await Assert.ThrowsAnyAsync<OperationCanceledException>(() => call);
         Assert.Single(api.Requests);
     }
 }
