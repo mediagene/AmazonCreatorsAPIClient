@@ -31,3 +31,11 @@ jobs:
         run: dotnet build AmazonCreatorsAPIClient.slnx --no-restore -c Release
       - name: Test
         run: dotnet test AmazonCreatorsAPIClient.slnx --no-build -c Release
+
+  spec:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Validate OpenAPI document
+        run: pipx run openapi-spec-validator spec/creatorsapi.yaml

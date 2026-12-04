@@ -1,0 +1,1347 @@
+# 生成ファイル。tools/spec-extract/extract.py で再生成すること。
+openapi: "3.1.0"
+info:
+  title: "Amazon Creators API"
+  version: "1.2.0"
+  description: "Node.js 版 SDK 1.3.0 から tools/spec-extract で逆抽出した仕様。手で編集せず、補正は tools/spec-extract/overrides.json に書く。"
+servers:
+  - url: "https://creatorsapi.amazon"
+security:
+  - oauth2: []
+paths:
+  /catalog/v1/getBrowseNodes:
+    post:
+      operationId: "getBrowseNodes"
+      description: "Given a BrowseNodeId, GetBrowseNodes operation returns the specified browse node's information like name, children and ancestors depending on the resources specified in the request. The names and browse node IDs of the children and ancestor browse nodes are also returned. GetBrowseNodes enables you to traverse the browse node hierarchy to find a browse node.  GetBrowseNodes Operation returns Id, DisplayName, ContextFreeName and SalesRank response elements by default. For other response elements associated, with GetBrowseNodes supports the following high-level resources: - BrowseNodes  Available in all locales, however, parameter support varies by locale."
+      parameters:
+        - $ref: "#/components/parameters/XMarketplace"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GetBrowseNodesRequestContent"
+      responses:
+        "200":
+          description: "成功。部分的な失敗は本文の errors に入る。"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetBrowseNodesResponseContent"
+        "400":
+          $ref: "#/components/responses/ValidationException"
+        "401":
+          $ref: "#/components/responses/UnauthorizedException"
+        "403":
+          $ref: "#/components/responses/AccessDeniedException"
+        "404":
+          $ref: "#/components/responses/ResourceNotFoundException"
+        "429":
+          $ref: "#/components/responses/ThrottleException"
+        "500":
+          $ref: "#/components/responses/InternalServerException"
+  /catalog/v1/getItems:
+    post:
+      operationId: "getItems"
+      description: ""
+      parameters:
+        - $ref: "#/components/parameters/XMarketplace"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GetItemsRequestContent"
+      responses:
+        "200":
+          description: "成功。部分的な失敗は本文の errors に入る。"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetItemsResponseContent"
+        "400":
+          $ref: "#/components/responses/ValidationException"
+        "401":
+          $ref: "#/components/responses/UnauthorizedException"
+        "403":
+          $ref: "#/components/responses/AccessDeniedException"
+        "404":
+          $ref: "#/components/responses/ResourceNotFoundException"
+        "429":
+          $ref: "#/components/responses/ThrottleException"
+        "500":
+          $ref: "#/components/responses/InternalServerException"
+  /catalog/v1/getVariations:
+    post:
+      operationId: "getVariations"
+      description: "Given an ASIN, the GetVariations operation returns a set of items that are the same product, but differ according to a consistent theme, for example size and color. These items which differ according to a consistent theme are called variations. A variation is a child ASIN. The parent ASIN is an abstraction of the children items. For example, a shirt is a parent ASIN and parent ASINs cannot be sold. A child ASIN would be a blue shirt, size 16, sold by MyApparelStore. This child ASIN is one of potentially many variations. The ways in which variations differ are called dimensions. In the preceding example, size and color are the dimensions.  GetVariations supports the following high-level resources: - BrowseNodeInfo: Browse nodes associated with items - Images: Product images in various sizes - ItemInfo: Detailed item information including title, features, and specifications - OffersV2: Offer listings with availability, pricing, and merchant details - VariationSummary: Summary of variation dimensions and price ranges  By default, GetVariations returns 10 variations per page. Use VariationPage and VariationCount parameters to control pagination. The operation works with both parent ASINs (to retrieve all variations) and child ASINs (to retrieve sibling variations).  Available in all locales, however, parameter support varies by locale."
+      parameters:
+        - $ref: "#/components/parameters/XMarketplace"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/GetVariationsRequestContent"
+      responses:
+        "200":
+          description: "成功。部分的な失敗は本文の errors に入る。"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GetVariationsResponseContent"
+        "400":
+          $ref: "#/components/responses/ValidationException"
+        "401":
+          $ref: "#/components/responses/UnauthorizedException"
+        "403":
+          $ref: "#/components/responses/AccessDeniedException"
+        "404":
+          $ref: "#/components/responses/ResourceNotFoundException"
+        "429":
+          $ref: "#/components/responses/ThrottleException"
+        "500":
+          $ref: "#/components/responses/InternalServerException"
+  /catalog/v1/searchItems:
+    post:
+      operationId: "searchItems"
+      description: ""
+      parameters:
+        - $ref: "#/components/parameters/XMarketplace"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SearchItemsRequestContent"
+      responses:
+        "200":
+          description: "成功。部分的な失敗は本文の errors に入る。"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SearchItemsResponseContent"
+        "400":
+          $ref: "#/components/responses/ValidationException"
+        "401":
+          $ref: "#/components/responses/UnauthorizedException"
+        "403":
+          $ref: "#/components/responses/AccessDeniedException"
+        "404":
+          $ref: "#/components/responses/ResourceNotFoundException"
+        "429":
+          $ref: "#/components/responses/ThrottleException"
+        "500":
+          $ref: "#/components/responses/InternalServerException"
+components:
+  parameters:
+    XMarketplace:
+      name: "x-marketplace"
+      in: "header"
+      required: true
+      description: "対象のマーケットプレイス。例: www.amazon.co.jp"
+      schema:
+        type: "string"
+  securitySchemes:
+    oauth2:
+      type: "oauth2"
+      description: "OAuth 2.0 client credentials。資格情報のバージョンで発行元と形式が変わる。3.1 / 3.2 / 3.3 は Login with Amazon（api.amazon.com / api.amazon.co.uk / api.amazon.co.jp の /auth/o2/token、JSON 本文、scope は creatorsapi::default、Authorization: Bearer <token>）。2.1 / 2.2 / 2.3 は Cognito（us-east-1 / eu-south-2 / us-west-2、form-urlencoded、scope は creatorsapi/default、Authorization: Bearer <token>, Version <version>）。トークンの寿命は 3600 秒。"
+      flows:
+        clientCredentials:
+          tokenUrl: "https://api.amazon.co.jp/auth/o2/token"
+          scopes:
+            creatorsapi::default: "Creators API"
+  responses:
+    ValidationException:
+      description: "HTTP 400"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ValidationExceptionResponseContent"
+    UnauthorizedException:
+      description: "HTTP 401"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/UnauthorizedExceptionResponseContent"
+    AccessDeniedException:
+      description: "HTTP 403"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/AccessDeniedExceptionResponseContent"
+    ResourceNotFoundException:
+      description: "HTTP 404"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ResourceNotFoundExceptionResponseContent"
+    ThrottleException:
+      description: "HTTP 429"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ThrottleExceptionResponseContent"
+    InternalServerException:
+      description: "HTTP 500"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/InternalServerExceptionResponseContent"
+  schemas:
+    AccessDeniedExceptionResponseContent:
+      type: "object"
+      properties:
+        type:
+          description: "The exception type identifier for clients to programmatically identify the exception"
+          type: "string"
+        message:
+          type: "string"
+        reason:
+          $ref: "#/components/schemas/AccessDeniedReason"
+      required:
+        - "message"
+        - "reason"
+    AccessDeniedReason:
+      type: "string"
+      enum:
+        - "AssociateNotEligible"
+        - "AuthorizationFailed"
+        - "Other"
+      x-open-enum: true
+    Availability:
+      type: "string"
+      enum:
+        - "Available"
+        - "IncludeOutOfStock"
+      x-open-enum: true
+    BrowseNode:
+      type: "object"
+      properties:
+        ancestor:
+          $ref: "#/components/schemas/BrowseNodeAncestor"
+        children:
+          description: "List of BrowseNode Children for a particular BrowseNode."
+          type: "array"
+          items:
+            $ref: "#/components/schemas/BrowseNodeChild"
+        contextFreeName:
+          description: "Indicates a displayable name for a BrowseNode that is fully context free. For e.g. DisplayName of BrowseNodeId: 3060 in US marketplace is 'Orphans & Foster Homes'. One can not infer which root category this browse node belongs to unless we have the ancestry ladder for this browse node i.e. it requires a 'context' for being intuitive. However, the ContextFreeName of this browse node is 'Children's Orphans & Foster Homes Books'. Note that, for a BrowseNode whose DisplayName is already context free will have the same ContextFreeName as DisplayName."
+          type: "string"
+        displayName:
+          description: "The display name of the BrowseNode as visible on the Amazon retail website."
+          type: "string"
+        id:
+          description: "Indicates the unique identifier of the BrowseNode"
+          type: "string"
+        isRoot:
+          description: "Indicates if the current BrowseNode is a root category."
+          type: "boolean"
+        salesRank:
+          type: "integer"
+          format: "int32"
+    BrowseNodeAncestor:
+      type: "object"
+      properties:
+        ancestor:
+          $ref: "#/components/schemas/BrowseNodeAncestor"
+        contextFreeName:
+          type: "string"
+        displayName:
+          type: "string"
+        id:
+          type: "string"
+    BrowseNodeChild:
+      type: "object"
+      properties:
+        contextFreeName:
+          type: "string"
+        displayName:
+          type: "string"
+        id:
+          type: "string"
+    BrowseNodeInfo:
+      type: "object"
+      properties:
+        browseNodes:
+          description: "Container for list of BrowseNodes. BrowseNode contains information related to a BrowseNodeId including Id, DisplayName, ContextFreeName, IsRoot, Ancestor, Children, SalesRank associated, etc."
+          type: "array"
+          items:
+            $ref: "#/components/schemas/BrowseNode"
+        websiteSalesRank:
+          $ref: "#/components/schemas/WebsiteSalesRank"
+    BrowseNodesResult:
+      type: "object"
+      properties:
+        browseNodes:
+          description: "Container for BrowseNode information which includes BrowseNodeId, Name, Ancestor, Children, SalesRank associated, etc."
+          type: "array"
+          items:
+            $ref: "#/components/schemas/BrowseNode"
+    ByLineInfo:
+      type: "object"
+      properties:
+        brand:
+          $ref: "#/components/schemas/SingleStringValuedAttribute"
+        contributors:
+          description: "List of contributors associated with the product."
+          type: "array"
+          items:
+            $ref: "#/components/schemas/Contributor"
+        manufacturer:
+          $ref: "#/components/schemas/SingleStringValuedAttribute"
+    Classifications:
+      type: "object"
+      properties:
+        binding:
+          $ref: "#/components/schemas/SingleStringValuedAttribute"
+        productGroup:
+          $ref: "#/components/schemas/SingleStringValuedAttribute"
+    Condition:
+      type: "string"
+      enum:
+        - "Any"
+        - "New"
+      x-open-enum: true
+    ContentInfo:
+      type: "object"
+      properties:
+        edition:
+          $ref: "#/components/schemas/SingleStringValuedAttribute"
+        languages:
+          $ref: "#/components/schemas/Languages"
+        pagesCount:
+          $ref: "#/components/schemas/SingleIntegerValuedAttribute"
+        publicationDate:
+          $ref: "#/components/schemas/SingleStringValuedAttribute"
+    ContentRating:
+      type: "object"
+      properties:
+        audienceRating:
+          $ref: "#/components/schemas/SingleStringValuedAttribute"
+    Contributor:
+      type: "object"
+      properties:
+        locale:
+          type: "string"
+        name:
+          type: "string"
+        role:
+          type: "string"
+        roleType:
+          type: "string"
+    CustomerReviews:
+      type: "object"
+      properties:
+        count:
+          type: "integer"
+          format: "int32"
+        starRating:
+          $ref: "#/components/schemas/Rating"
+    DealAccessType:
+      type: "string"
+      enum:
+        - "ALL"
+        - "PRIME_EARLY_ACCESS"
+        - "PRIME_EXCLUSIVE"
+      x-open-enum: true
+      description: "ディールの対象。PRIME_EARLY_ACCESS と PRIME_EXCLUSIVE はプライム会員向け。公開リファレンスの OffersV2 にある値。SDK では素の文字列。"
+    DealDetails:
+      type: "object"
+      properties:
+        accessType:
+          $ref: "#/components/schemas/DealAccessType"
+        badge:
+          type: "string"
+        earlyAccessDurationInMilliseconds:
+          type: "integer"
+          format: "int64"
+        endTime:
+          type: "string"
+        percentClaimed:
+          type: "number"
+          x-note: "整数か小数か未確認のため number のまま。"
+        startTime:
+          type: "string"
+    DeliveryFlag:
+      type: "string"
+      enum:
+        - "AmazonGlobal"
+        - "FreeShipping"
+        - "FulfilledByAmazon"
+        - "Prime"
+      x-open-enum: true
+    DimensionBasedAttribute:
+      type: "object"
+      properties:
+        height:
+          $ref: "#/components/schemas/UnitBasedAttribute"
+        length:
+          $ref: "#/components/schemas/UnitBasedAttribute"
+        weight:
+          $ref: "#/components/schemas/UnitBasedAttribute"
+        width:
+          $ref: "#/components/schemas/UnitBasedAttribute"
+    ErrorData:
+      type: "object"
+      properties:
+        code:
+          description: "A unique code identifying the specific error condition (e.g., 'InvalidItemId', 'ItemNotFound')"
+          type: "string"
+        message:
+          description: "A human-readable description of the error"
+          type: "string"
+      required:
+        - "code"
+        - "message"
+    ExternalIds:
+      type: "object"
+      properties:
+        eans:
+          $ref: "#/components/schemas/MultiValuedAttribute"
+        isbns:
+          $ref: "#/components/schemas/MultiValuedAttribute"
+        upcs:
+          $ref: "#/components/schemas/MultiValuedAttribute"
+    GetBrowseNodesRequestContent:
+      type: "object"
+      properties:
+        partnerTag:
+          description: "Unique ID for a partner. Type: String (Non-Empty) Default Value: None Example: 'xyz-20'"
+          type: "string"
+        browseNodeIds:
+          description: "List of BrowseNodeIds. A BrowseNodeId is a unique ID assigned by Amazon that identifies a product category/sub-category. The BrowseNodeId is a positive Long having max value upto Long.MAX_VALUE i.e. 9223372036854775807 (inclusive). Type: List of Strings (Positive Long only) (up to 10) Default Value: None Example: ['283155', '3040']"
+          type: "array"
+          items:
+            type: "string"
+        languagesOfPreference:
+          description: "Languages of preference in which the information should be returned in response. By default the information is returned in the default language of the marketplace. Expected locale format is the ISO 639 language code followed by underscore followed by the ISO 3166 country code (i.e. en_US, fr_CA etc.). Currently only single language of preference is supported. Type: List of Strings (Non-Empty) Default Value: None Example: ['en_US']"
+          type: "array"
+          items:
+            type: "string"
+        resources:
+          description: "Specifies the types of values to return. You can specify multiple resources in one request. For list of valid Resources for SearchItems operation, refer Resources Parameter. Type: List of String Default Value: ItemInfo.Title"
+          type: "array"
+          items:
+            $ref: "#/components/schemas/GetBrowseNodesResource"
+      required:
+        - "partnerTag"
+        - "browseNodeIds"
+    GetBrowseNodesResource:
+      type: "string"
+      enum:
+        - "browseNodes.ancestor"
+        - "browseNodes.children"
+      x-open-enum: true
+    GetBrowseNodesResponseContent:
+      type: "object"
+      properties:
+        browseNodesResult:
+          $ref: "#/components/schemas/BrowseNodesResult"
+        errors:
+          description: "List of partial errors encountered during request processing in an otherwise successful response"
+          type: "array"
+          items:
+            $ref: "#/components/schemas/ErrorData"
+    GetItemsRequestContent:
+      type: "object"
+      properties:
+        partnerTag:
+          description: "An alphanumeric token that uniquely identifies a partner. If the value of PartnerType is Associates, enter your Store Id or tracking ID."
+          type: "string"
+        itemIds:
+          type: "array"
+          items:
+            type: "string"
+          minItems: 1
+          maxItems: 10
+        condition:
+          $ref: "#/components/schemas/Condition"
+        currencyOfPreference:
+          description: "Currency of preference in which the prices information should be returned in response. By default the prices are returned in the default currency of the marketplace. Expected currency code format is the ISO 4217 currency code (i.e. USD, EUR etc.)."
+          type: "string"
+        languagesOfPreference:
+          description: "Languages in order of preference in which the item information should be returned in response. By default the item information is returned in the default language of the marketplace."
+          type: "array"
+          items:
+            type: "string"
+        properties:
+          description: "Reserved parameter for specifying key-value pairs. This is a flexible mechanism for passing additional context or metadata to the API."
+          type: "object"
+          additionalProperties:
+            type: "string"
+        resources:
+          type: "array"
+          items:
+            $ref: "#/components/schemas/GetItemsResource"
+      required:
+        - "partnerTag"
+        - "itemIds"
+    GetItemsResource:
+      type: "string"
+      enum:
+        - "browseNodeInfo.browseNodes"
+        - "browseNodeInfo.browseNodes.ancestor"
+        - "browseNodeInfo.browseNodes.salesRank"
+        - "browseNodeInfo.websiteSalesRank"
+        - "customerReviews.count"
+        - "customerReviews.starRating"
+        - "images.primary.small"
+        - "images.primary.medium"
+        - "images.primary.large"
+        - "images.primary.highRes"
+        - "images.variants.small"
+        - "images.variants.medium"
+        - "images.variants.large"
+        - "images.variants.highRes"
+        - "itemInfo.byLineInfo"
+        - "itemInfo.contentInfo"
+        - "itemInfo.contentRating"
+        - "itemInfo.classifications"
+        - "itemInfo.externalIds"
+        - "itemInfo.features"
+        - "itemInfo.manufactureInfo"
+        - "itemInfo.productInfo"
+        - "itemInfo.technicalInfo"
+        - "itemInfo.title"
+        - "itemInfo.tradeInInfo"
+        - "parentASIN"
+        - "offersV2.listings.availability"
+        - "offersV2.listings.condition"
+        - "offersV2.listings.dealDetails"
+        - "offersV2.listings.isBuyBoxWinner"
+        - "offersV2.listings.loyaltyPoints"
+        - "offersV2.listings.merchantInfo"
+        - "offersV2.listings.price"
+        - "offersV2.listings.type"
+      x-open-enum: true
+      x-note: "images.primary.highRes と images.variants.highRes は SDK にあるが公開リファレンスのリソース一覧に無い。応答側のキーは hiRes。"
+    GetItemsResponseContent:
+      type: "object"
+      properties:
+        itemsResult:
+          $ref: "#/components/schemas/ItemsResult"
+        errors:
+          description: "List of partial errors encountered during request processing in an otherwise successful response"
+          type: "array"
+          items:
+            $ref: "#/components/schemas/ErrorData"
+    GetVariationsRequestContent:
+      type: "object"
+      properties:
+        partnerTag:
+          description: "Unique Id for a partner. This is used to identify the associate tag for tracking affiliate commissions. Example: 'xyz-20'"
+          type: "string"
+        asin:
+          description: "Amazon Standard Identification Number. This can be either a parent ASIN (to retrieve all variations) or a child ASIN (to retrieve sibling variations). Type: Non-Empty String. Example: 'B0199980K4'"
+          type: "string"
+        condition:
+          $ref: "#/components/schemas/Condition"
+        currencyOfPreference:
+          description: "Currency of preference in which the prices information should be returned in response. By default the prices are returned in the default currency of the marketplace. Expected currency code format is the ISO 4217 currency code (i.e. USD, EUR etc.). Example: 'USD'"
+          type: "string"
+        languagesOfPreference:
+          description: "Languages of preference in which the information should be returned in response. By default the information is returned in the default language of the marketplace. Expected locale format is the ISO 639 language code followed by underscore followed by the ISO 3166 country code (i.e. en_US, fr_CA etc.). Currently only single language of preference is supported. Example: ['en_US']"
+          type: "array"
+          items:
+            type: "string"
+        properties:
+          description: "Reserved parameter for specifying key-value pairs. This is a flexible mechanism for passing additional context or metadata to the API."
+          type: "object"
+          additionalProperties:
+            type: "string"
+        resources:
+          description: "Specifies the types of values to return. You can specify multiple resources in one request. Supports high-level resources such as: - BrowseNodeInfo resources (browse nodes, ancestor, sales rank, website sales rank) - Images resources (primary and variant images in small, medium, large sizes) - ItemInfo resources (title, features, product info, technical info, etc.) - OffersV2 resources (availability, condition, price, merchant info, deal details) - VariationSummary resources (price range, variation dimensions) - ParentASIN Default: ['ItemInfo.Title']"
+          type: "array"
+          items:
+            $ref: "#/components/schemas/GetVariationsResource"
+        variationCount:
+          description: "Number of variations to be returned per page in GetVariations. By default, GetVariations returns 10 variations per page. Valid range: 1-10. Type: Positive Integer Less than or equal to 10 Default: 10 Example: 10  Use this parameter to control how many variations are returned in each response. When combined with VariationPage, you can paginate through all available variations."
+          type: "integer"
+          format: "int32"
+        variationPage:
+          description: "Page number of variations returned by GetVariations. By default, GetVariations returns the first page. Use VariationPage to return a subsection of the response. By default, there are 10 variations per page (configurable via VariationCount). Type: Positive Integer Default: 1 Example: 1"
+          type: "integer"
+          format: "int32"
+      required:
+        - "partnerTag"
+        - "asin"
+    GetVariationsResource:
+      type: "string"
+      enum:
+        - "browseNodeInfo.browseNodes"
+        - "browseNodeInfo.browseNodes.ancestor"
+        - "browseNodeInfo.browseNodes.salesRank"
+        - "browseNodeInfo.websiteSalesRank"
+        - "customerReviews.count"
+        - "customerReviews.starRating"
+        - "images.primary.small"
+        - "images.primary.medium"
+        - "images.primary.large"
+        - "images.primary.highRes"
+        - "images.variants.small"
+        - "images.variants.medium"
+        - "images.variants.large"
+        - "images.variants.highRes"
+        - "itemInfo.byLineInfo"
+        - "itemInfo.contentInfo"
+        - "itemInfo.contentRating"
+        - "itemInfo.classifications"
+        - "itemInfo.externalIds"
+        - "itemInfo.features"
+        - "itemInfo.manufactureInfo"
+        - "itemInfo.productInfo"
+        - "itemInfo.technicalInfo"
+        - "itemInfo.title"
+        - "itemInfo.tradeInInfo"
+        - "parentASIN"
+        - "offersV2.listings.availability"
+        - "offersV2.listings.condition"
+        - "offersV2.listings.dealDetails"
+        - "offersV2.listings.isBuyBoxWinner"
+        - "offersV2.listings.loyaltyPoints"
+        - "offersV2.listings.merchantInfo"
+        - "offersV2.listings.price"
+        - "offersV2.listings.type"
+        - "variationSummary.price.highestPrice"
+        - "variationSummary.price.lowestPrice"
+        - "variationSummary.variationDimension"
+      x-open-enum: true
+      x-note: "images.primary.highRes と images.variants.highRes は SDK にあるが公開リファレンスのリソース一覧に無い。応答側のキーは hiRes。"
+    GetVariationsResponseContent:
+      type: "object"
+      properties:
+        variationsResult:
+          $ref: "#/components/schemas/VariationsResult"
+        errors:
+          description: "List of partial errors encountered during request processing in an otherwise successful response"
+          type: "array"
+          items:
+            $ref: "#/components/schemas/ErrorData"
+    ImageSize:
+      type: "object"
+      properties:
+        url:
+          type: "string"
+        height:
+          type: "integer"
+          format: "int32"
+        width:
+          type: "integer"
+          format: "int32"
+    ImageType:
+      type: "object"
+      properties:
+        small:
+          $ref: "#/components/schemas/ImageSize"
+        medium:
+          $ref: "#/components/schemas/ImageSize"
+        large:
+          $ref: "#/components/schemas/ImageSize"
+        hiRes:
+          $ref: "#/components/schemas/ImageSize"
+    Images:
+      type: "object"
+      properties:
+        primary:
+          $ref: "#/components/schemas/ImageType"
+        variants:
+          description: "List of image type which identifies a image as Primary and Variant. Primary denotes the image which is displayed in search results and on the detail page. Variant includes everything else."
+          type: "array"
+          items:
+            $ref: "#/components/schemas/ImageType"
+    InternalServerExceptionResponseContent:
+      type: "object"
+      properties:
+        type:
+          description: "The exception type identifier for clients to programmatically identify the exception"
+          type: "string"
+        message:
+          type: "string"
+      required:
+        - "message"
+    Item:
+      type: "object"
+      properties:
+        asin:
+          type: "string"
+        browseNodeInfo:
+          $ref: "#/components/schemas/BrowseNodeInfo"
+        customerReviews:
+          $ref: "#/components/schemas/CustomerReviews"
+        detailPageURL:
+          type: "string"
+        images:
+          $ref: "#/components/schemas/Images"
+        itemInfo:
+          $ref: "#/components/schemas/ItemInfo"
+        offersV2:
+          $ref: "#/components/schemas/OffersV2"
+        parentASIN:
+          type: "string"
+        score:
+          type: "number"
+        variationAttributes:
+          description: "List of offer listing associated with a product."
+          type: "array"
+          items:
+            $ref: "#/components/schemas/VariationAttribute"
+    ItemInfo:
+      type: "object"
+      properties:
+        byLineInfo:
+          $ref: "#/components/schemas/ByLineInfo"
+        classifications:
+          $ref: "#/components/schemas/Classifications"
+        contentInfo:
+          $ref: "#/components/schemas/ContentInfo"
+        contentRating:
+          $ref: "#/components/schemas/ContentRating"
+        externalIds:
+          $ref: "#/components/schemas/ExternalIds"
+        features:
+          $ref: "#/components/schemas/MultiValuedAttribute"
+        manufactureInfo:
+          $ref: "#/components/schemas/ManufactureInfo"
+        productInfo:
+          $ref: "#/components/schemas/ProductInfo"
+        technicalInfo:
+          $ref: "#/components/schemas/TechnicalInfo"
+        title:
+          $ref: "#/components/schemas/SingleStringValuedAttribute"
+        tradeInInfo:
+          $ref: "#/components/schemas/TradeInInfo"
+    ItemsResult:
+      type: "object"
+      properties:
+        items:
+          description: "List of Item which is a container for item information."
+          type: "array"
+          items:
+            $ref: "#/components/schemas/Item"
+    LanguageType:
+      type: "object"
+      properties:
+        displayValue:
+          type: "string"
+        type:
+          type: "string"
+    Languages:
+      type: "object"
+      properties:
+        displayValues:
+          description: "List of language types."
+          type: "array"
+          items:
+            $ref: "#/components/schemas/LanguageType"
+        label:
+          type: "string"
+        locale:
+          type: "string"
+    ManufactureInfo:
+      type: "object"
+      properties:
+        itemPartNumber:
+          $ref: "#/components/schemas/SingleStringValuedAttribute"
+        model:
+          $ref: "#/components/schemas/SingleStringValuedAttribute"
+        warranty:
+          $ref: "#/components/schemas/SingleStringValuedAttribute"
+    Money:
+      type: "object"
+      properties:
+        amount:
+          type: "number"
+        currency:
+          type: "string"
+        displayAmount:
+          type: "string"
+    MultiValuedAttribute:
+      type: "object"
+      properties:
+        displayValues:
+          description: "List of primitive string type."
+          type: "array"
+          items:
+            type: "string"
+        label:
+          type: "string"
+        locale:
+          type: "string"
+    OfferAvailabilityType:
+      type: "string"
+      enum:
+        - "AVAILABLE_DATE"
+        - "IN_STOCK"
+        - "IN_STOCK_SCARCE"
+        - "LEADTIME"
+        - "OUT_OF_STOCK"
+        - "PREORDER"
+        - "UNAVAILABLE"
+        - "UNKNOWN"
+      x-open-enum: true
+      description: "出品の在庫状況。公開リファレンスの OffersV2 にある値。SDK では素の文字列。"
+    OfferAvailabilityV2:
+      type: "object"
+      properties:
+        message:
+          type: "string"
+        maxOrderQuantity:
+          type: "integer"
+          format: "int32"
+        minOrderQuantity:
+          type: "integer"
+          format: "int32"
+        type:
+          $ref: "#/components/schemas/OfferAvailabilityType"
+    OfferConditionV2:
+      type: "object"
+      properties:
+        value:
+          $ref: "#/components/schemas/OfferConditionValue"
+        subCondition:
+          type: "string"
+        conditionNote:
+          type: "string"
+    OfferConditionValue:
+      type: "string"
+      enum:
+        - "New"
+        - "Used"
+        - "Refurbished"
+        - "Unknown"
+      x-open-enum: true
+      description: "出品のコンディション。公開リファレンスの OffersV2 にある値。SDK では素の文字列。"
+    OfferListingV2:
+      type: "object"
+      properties:
+        availability:
+          $ref: "#/components/schemas/OfferAvailabilityV2"
+        condition:
+          $ref: "#/components/schemas/OfferConditionV2"
+        dealDetails:
+          $ref: "#/components/schemas/DealDetails"
+        isBuyBoxWinner:
+          type: "boolean"
+        loyaltyPoints:
+          $ref: "#/components/schemas/OfferLoyaltyPointsV2"
+        merchantInfo:
+          $ref: "#/components/schemas/OfferMerchantInfoV2"
+        price:
+          $ref: "#/components/schemas/OfferPriceV2"
+        type:
+          $ref: "#/components/schemas/OfferType"
+        violatesMAP:
+          type: "boolean"
+    OfferLoyaltyPointsV2:
+      type: "object"
+      properties:
+        points:
+          type: "integer"
+          format: "int32"
+          x-note: "日本のマーケットプレイスのみ。"
+    OfferMerchantInfoV2:
+      type: "object"
+      properties:
+        name:
+          type: "string"
+        id:
+          type: "string"
+    OfferPriceV2:
+      type: "object"
+      properties:
+        money:
+          $ref: "#/components/schemas/Money"
+        pricePerUnit:
+          $ref: "#/components/schemas/Money"
+        savings:
+          $ref: "#/components/schemas/OfferSavings"
+        savingBasis:
+          $ref: "#/components/schemas/OfferSavingBasis"
+    OfferSavingBasis:
+      type: "object"
+      properties:
+        money:
+          $ref: "#/components/schemas/Money"
+        savingBasisType:
+          $ref: "#/components/schemas/SavingBasisType"
+        savingBasisTypeLabel:
+          type: "string"
+    OfferSavings:
+      type: "object"
+      properties:
+        money:
+          $ref: "#/components/schemas/Money"
+        percentage:
+          type: "number"
+          x-note: "整数か小数か未確認のため number のまま。"
+    OfferType:
+      type: "string"
+      enum:
+        - "HAUL"
+        - "SUBSCRIBE_AND_SAVE"
+        - "LIGHTNING_DEAL"
+      x-open-enum: true
+      x-note: "HAUL は SDK にだけあり、公開リファレンスは LIGHTNING_DEAL と SUBSCRIBE_AND_SAVE のみ。"
+    OffersV2:
+      type: "object"
+      properties:
+        listings:
+          description: "List of offer listing associated with a product."
+          type: "array"
+          items:
+            $ref: "#/components/schemas/OfferListingV2"
+    ProductInfo:
+      type: "object"
+      properties:
+        color:
+          $ref: "#/components/schemas/SingleStringValuedAttribute"
+        isAdultProduct:
+          $ref: "#/components/schemas/SingleBooleanValuedAttribute"
+        itemDimensions:
+          $ref: "#/components/schemas/DimensionBasedAttribute"
+        releaseDate:
+          $ref: "#/components/schemas/SingleStringValuedAttribute"
+        size:
+          $ref: "#/components/schemas/SingleStringValuedAttribute"
+        unitCount:
+          $ref: "#/components/schemas/SingleIntegerValuedAttribute"
+    Rating:
+      type: "object"
+      properties:
+        value:
+          type: "number"
+    Refinement:
+      type: "object"
+      properties:
+        bins:
+          description: "List of refinement bins which contains the values for a particular refinement."
+          type: "array"
+          items:
+            $ref: "#/components/schemas/RefinementBin"
+        displayName:
+          type: "string"
+        id:
+          type: "string"
+    RefinementBin:
+      type: "object"
+      properties:
+        displayName:
+          type: "string"
+        id:
+          type: "string"
+    ResourceNotFoundExceptionResponseContent:
+      type: "object"
+      properties:
+        type:
+          description: "The exception type identifier for clients to programmatically identify the exception"
+          type: "string"
+        message:
+          type: "string"
+        resourceId:
+          type: "string"
+        resourceType:
+          type: "string"
+      required:
+        - "message"
+        - "resourceId"
+        - "resourceType"
+    SavingBasisType:
+      type: "string"
+      enum:
+        - "LIST_PRICE"
+        - "LOWEST_PRICE"
+        - "LOWEST_PRICE_STRIKETHROUGH"
+        - "WAS_PRICE"
+      x-open-enum: true
+    SearchItemsRequestContent:
+      type: "object"
+      properties:
+        actor:
+          description: "Actor name associated with the item. You can enter all or part of the name."
+          type: "string"
+        artist:
+          description: "Artist name associated with the item. You can enter all or part of the name."
+          type: "string"
+        author:
+          description: "Author name associated with the item. You can enter all or part of the name."
+          type: "string"
+        availability:
+          $ref: "#/components/schemas/Availability"
+        brand:
+          description: "Brand name associated with the item. You can enter all or part of the name."
+          type: "string"
+        browseNodeId:
+          description: "A unique ID assigned by Amazon that identifies a product category/sub-category. The BrowseNodeId is a positive Long having max value upto Long.MAX_VALUE i.e. 9223372036854775807 (inclusive)."
+          type: "string"
+        condition:
+          $ref: "#/components/schemas/Condition"
+        currencyOfPreference:
+          description: "Currency of preference in which the prices information should be returned in response. By default the prices are returned in the default currency of the marketplace. Expected currency code format is the ISO 4217 currency code (i.e. USD, EUR etc.)."
+          type: "string"
+        deliveryFlags:
+          description: "List of DeliveryFlag which denotes a certain delivery program."
+          type: "array"
+          items:
+            $ref: "#/components/schemas/DeliveryFlag"
+        itemCount:
+          description: "The number of items desired in SearchItems response."
+          type: "integer"
+          format: "int32"
+          minimum: 1
+          maximum: 10
+        itemPage:
+          description: "The specific page of items to be returned from the available Search Results."
+          type: "integer"
+          format: "int32"
+          minimum: 1
+          maximum: 10
+        keywords:
+          description: "A word or phrase that describes an item i.e. the search query."
+          type: "string"
+        languagesOfPreference:
+          description: "Languages in order of preference in which the item information should be returned in response. By default the item information is returned in the default language of the marketplace."
+          type: "array"
+          items:
+            type: "string"
+        maxPrice:
+          description: "The MaxPrice parameter filters search results to items with at least one offer price below the specified value."
+          type: "integer"
+          format: "int32"
+        minPrice:
+          description: "The MinPrice parameter filters search results to items with at least one offer price above the specified value."
+          type: "integer"
+          format: "int32"
+        minReviewsRating:
+          description: "The MinReviewsRating parameter filters search results to items with customer review ratings above specified value."
+          type: "integer"
+          format: "int32"
+        minSavingPercent:
+          description: "The MinSavingPercent parameter filters search results to items with at least one offer having saving percentage above the specified value."
+          type: "integer"
+          format: "int32"
+        partnerTag:
+          description: "Unique Id for a partner. This is used to identify the associate tag for tracking affiliate commissions. Example: 'xyz-20'"
+          type: "string"
+        properties:
+          description: "Reserved parameter for specifying key-value pairs. This is a flexible mechanism for passing additional context or metadata to the API."
+          type: "object"
+          additionalProperties:
+            type: "string"
+        resources:
+          description: "List of resources for SearchItems operation which specify the values to return."
+          type: "array"
+          items:
+            $ref: "#/components/schemas/SearchItemsResource"
+        searchIndex:
+          description: "Indicates the product category to search. SearchIndex values differ by marketplace."
+          type: "string"
+        sortBy:
+          $ref: "#/components/schemas/SortBy"
+        title:
+          description: "Title associated with the item."
+          type: "string"
+      required:
+        - "partnerTag"
+      x-note: "keywords、actor、artist、author、brand、title のいずれか 1 つ以上が必要（公開リファレンス）。"
+    SearchItemsResource:
+      type: "string"
+      enum:
+        - "browseNodeInfo.browseNodes"
+        - "browseNodeInfo.browseNodes.ancestor"
+        - "browseNodeInfo.browseNodes.salesRank"
+        - "browseNodeInfo.websiteSalesRank"
+        - "customerReviews.count"
+        - "customerReviews.starRating"
+        - "images.primary.small"
+        - "images.primary.medium"
+        - "images.primary.large"
+        - "images.primary.highRes"
+        - "images.variants.small"
+        - "images.variants.medium"
+        - "images.variants.large"
+        - "images.variants.highRes"
+        - "itemInfo.byLineInfo"
+        - "itemInfo.contentInfo"
+        - "itemInfo.contentRating"
+        - "itemInfo.classifications"
+        - "itemInfo.externalIds"
+        - "itemInfo.features"
+        - "itemInfo.manufactureInfo"
+        - "itemInfo.productInfo"
+        - "itemInfo.technicalInfo"
+        - "itemInfo.title"
+        - "itemInfo.tradeInInfo"
+        - "offersV2.listings.availability"
+        - "offersV2.listings.condition"
+        - "offersV2.listings.dealDetails"
+        - "offersV2.listings.isBuyBoxWinner"
+        - "offersV2.listings.loyaltyPoints"
+        - "offersV2.listings.merchantInfo"
+        - "offersV2.listings.price"
+        - "offersV2.listings.type"
+        - "parentASIN"
+        - "searchRefinements"
+      x-open-enum: true
+      x-note: "images.primary.highRes と images.variants.highRes は SDK にあるが公開リファレンスのリソース一覧に無い。応答側のキーは hiRes。"
+    SearchItemsResponseContent:
+      type: "object"
+      properties:
+        searchResult:
+          $ref: "#/components/schemas/SearchResult"
+        errors:
+          description: "List of partial errors encountered during request processing in an otherwise successful response"
+          type: "array"
+          items:
+            $ref: "#/components/schemas/ErrorData"
+    SearchRefinements:
+      type: "object"
+      properties:
+        browseNode:
+          $ref: "#/components/schemas/Refinement"
+        otherRefinements:
+          description: "List of refinements."
+          type: "array"
+          items:
+            $ref: "#/components/schemas/Refinement"
+        searchIndex:
+          $ref: "#/components/schemas/Refinement"
+    SearchResult:
+      type: "object"
+      properties:
+        totalResultCount:
+          type: "integer"
+          format: "int32"
+        searchURL:
+          type: "string"
+        items:
+          description: "List of Item which is a container for item information."
+          type: "array"
+          items:
+            $ref: "#/components/schemas/Item"
+        searchRefinements:
+          $ref: "#/components/schemas/SearchRefinements"
+    SingleBooleanValuedAttribute:
+      type: "object"
+      properties:
+        displayValue:
+          type: "boolean"
+        label:
+          type: "string"
+        locale:
+          type: "string"
+    SingleIntegerValuedAttribute:
+      type: "object"
+      properties:
+        displayValue:
+          type: "integer"
+          format: "int32"
+        label:
+          type: "string"
+        locale:
+          type: "string"
+    SingleStringValuedAttribute:
+      type: "object"
+      properties:
+        displayValue:
+          type: "string"
+        label:
+          type: "string"
+        locale:
+          type: "string"
+    SortBy:
+      type: "string"
+      enum:
+        - "AvgCustomerReviews"
+        - "Featured"
+        - "NewestArrivals"
+        - "Price:HighToLow"
+        - "Price:LowToHigh"
+        - "Relevance"
+      x-open-enum: true
+    TechnicalInfo:
+      type: "object"
+      properties:
+        energyEfficiencyClass:
+          $ref: "#/components/schemas/SingleStringValuedAttribute"
+        formats:
+          $ref: "#/components/schemas/MultiValuedAttribute"
+    ThrottleExceptionResponseContent:
+      type: "object"
+      properties:
+        type:
+          description: "The exception type identifier for clients to programmatically identify the exception"
+          type: "string"
+        message:
+          type: "string"
+        serviceCode:
+          type: "string"
+        quotaCode:
+          type: "string"
+        retryAfterSeconds:
+          description: "再試行までの推奨待ち時間（秒）。公開リファレンスのエラーコード表にあり、SDK のモデルには無い。"
+          type: "integer"
+          format: "int32"
+      required:
+        - "message"
+    TradeInInfo:
+      type: "object"
+      properties:
+        isEligibleForTradeIn:
+          type: "boolean"
+        price:
+          $ref: "#/components/schemas/TradeInPrice"
+    TradeInPrice:
+      type: "object"
+      properties:
+        amount:
+          type: "number"
+        currency:
+          type: "string"
+        displayAmount:
+          type: "string"
+    UnauthorizedExceptionReason:
+      type: "string"
+      enum:
+        - "TokenExpired"
+        - "InvalidToken"
+        - "InvalidIssuer"
+        - "MissingClaim"
+        - "MissingKeyId"
+        - "UnsupportedClient"
+        - "InvalidClient"
+        - "MissingCredential"
+        - "Other"
+      x-open-enum: true
+    UnauthorizedExceptionResponseContent:
+      type: "object"
+      properties:
+        type:
+          description: "The exception type identifier for clients to programmatically identify the exception"
+          type: "string"
+        message:
+          type: "string"
+        reason:
+          $ref: "#/components/schemas/UnauthorizedExceptionReason"
+      required:
+        - "reason"
+    UnitBasedAttribute:
+      type: "object"
+      properties:
+        displayValue:
+          type: "number"
+        label:
+          type: "string"
+        locale:
+          type: "string"
+        unit:
+          type: "string"
+    ValidationExceptionField:
+      type: "object"
+      properties:
+        name:
+          type: "string"
+        message:
+          type: "string"
+      required:
+        - "name"
+        - "message"
+    ValidationExceptionReason:
+      type: "string"
+      enum:
+        - "UnknownOperation"
+        - "CannotParse"
+        - "FieldValidationFailed"
+        - "InvalidAssociate"
+        - "InvalidPartnerTag"
+        - "Other"
+      x-open-enum: true
+    ValidationExceptionResponseContent:
+      type: "object"
+      properties:
+        type:
+          description: "The exception type identifier for clients to programmatically identify the exception"
+          type: "string"
+        message:
+          type: "string"
+        reason:
+          $ref: "#/components/schemas/ValidationExceptionReason"
+        fieldList:
+          description: "List of validation exception fields"
+          type: "array"
+          items:
+            $ref: "#/components/schemas/ValidationExceptionField"
+      required:
+        - "message"
+        - "reason"
+    VariationAttribute:
+      type: "object"
+      properties:
+        name:
+          type: "string"
+        value:
+          type: "string"
+    VariationDimension:
+      type: "object"
+      properties:
+        displayName:
+          description: "Display name of the variation dimension, suitable for presentation to users."
+          type: "string"
+        locale:
+          description: "Locale of the variation dimension display name."
+          type: "string"
+        name:
+          description: "Name of the variation dimension (e.g., 'Size', 'Color')."
+          type: "string"
+        values:
+          description: "List of possible values for this variation dimension."
+          type: "array"
+          items:
+            type: "string"
+    VariationSummary:
+      type: "object"
+      properties:
+        pageCount:
+          description: "Number of pages in the variation result set."
+          type: "integer"
+          format: "int32"
+        price:
+          $ref: "#/components/schemas/VariationSummaryPrice"
+        variationCount:
+          description: "Total number of variations available for the product. This represents the complete count of all child ASINs across all pages. Use this value along with pageCount to understand the full scope of available variations."
+          type: "integer"
+          format: "int32"
+        variationDimensions:
+          description: "List of variation dimensions associated with the product. Variation dimensions define the attributes on which products vary (e.g., size, color). Each dimension includes: - Display name and locale for presentation - Dimension name (internal identifier) - List of all possible values for that dimension  For example, a clothing item might have two dimensions: 'Size' with values ['S', 'M', 'L'] and 'Color' with values ['Red', 'Blue', 'Green']. These dimensions help users understand how variations differ from each other."
+          type: "array"
+          items:
+            $ref: "#/components/schemas/VariationDimension"
+    VariationSummaryPrice:
+      type: "object"
+      properties:
+        highestPrice:
+          $ref: "#/components/schemas/Money"
+        lowestPrice:
+          $ref: "#/components/schemas/Money"
+    VariationsResult:
+      type: "object"
+      properties:
+        items:
+          description: "List of Item which is a container for item information."
+          type: "array"
+          items:
+            $ref: "#/components/schemas/Item"
+        variationSummary:
+          $ref: "#/components/schemas/VariationSummary"
+    WebsiteSalesRank:
+      type: "object"
+      properties:
+        contextFreeName:
+          type: "string"
+        displayName:
+          type: "string"
+        id:
+          type: "string"
+        salesRank:
+          type: "integer"
+          format: "int32"
