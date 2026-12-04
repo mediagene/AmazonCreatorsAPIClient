@@ -112,7 +112,8 @@ public sealed class AuthenticationTests
 
         Assert.Equal("B000000001", response.Value.ItemsResult!.Items![0].Asin);
         Assert.Equal(2, tokens.Requests.Count);
-        Assert.Equal(new[] { "Bearer token-1", "Bearer token-2" }, api.Requests.Select(r => r.Authorization));
+        Assert.Equal("Bearer token-1", api.Requests[0].Authorization);
+        Assert.Equal("Bearer token-2", api.Requests[1].Authorization);
         Assert.Equal(api.Requests[0].Body, api.Requests[1].Body);
     }
 
