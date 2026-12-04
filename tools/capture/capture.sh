@@ -9,6 +9,7 @@
 #   tools/capture/capture.sh <出力先> <getItems の ASIN...> -- <getVariations の親 ASIN> <BrowseNode ID> [検索語]
 #
 # トークンを 1 回発行し、API を 4 回呼ぶ（TPD を 4 消費）。呼び出しの間は 1.1 秒あける。
+# ONLY=getBrowseNodes のように操作名を空白区切りで渡すと、その操作だけ呼ぶ。
 # 保存するときにパートナータグを example-22 に置き換えるが、送る前に中身は目で確かめること。
 set -euo pipefail
 
@@ -41,6 +42,7 @@ token=$(printf '%s' "$token_response" | sed -n 's/.*"access_token"[[:space:]]*:[
 tag=$(json_str "$CREATORS_PARTNER_TAG")
 call() {
   local op=$1 body=$2 status
+  if [ -n "${ONLY:-}" ] && [[ " $ONLY " != *" $op "* ]]; then return; fi
   status=$(curl -sS -o "$out/$op.json" -w '%{http_code}' -X POST "https://creatorsapi.amazon/catalog/v1/$op" \
     -H "Authorization: Bearer $token" -H 'Content-Type: application/json' -H 'x-marketplace: www.amazon.co.jp' \
     --data-binary @- <<<"$body")
@@ -53,4 +55,4 @@ call() {
 call getItems "{\"partnerTag\":$tag,\"itemIds\":$(json_list "${asins[@]}"),\"resources\":$GET_ITEMS_RESOURCES}"
 call searchItems "{\"partnerTag\":$tag,\"keywords\":$(json_str "$keywords"),\"itemCount\":3,\"resources\":$SEARCH_ITEMS_RESOURCES}"
 call getVariations "{\"partnerTag\":$tag,\"asin\":$(json_str "$parent"),\"variationCount\":3,\"resources\":$GET_VARIATIONS_RESOURCES}"
-call getBrowseNodes "{\"partnerTag\":$tag,\"browseNodeIds\":[$(json_str "$node"),\"0\"],\"languagesOfPreference\":[\"ja_JP\"],\"resources\":$GET_BROWSE_NODES_RESOURCES}"
+call getBrowseNodes "{\"partnerTag\":$tag,\"browseNodeIds\":[$(json_str "$node"),\"9223372036854775807\"],\"languagesOfPreference\":[\"ja_JP\"],\"resources\":$GET_BROWSE_NODES_RESOURCES}"
