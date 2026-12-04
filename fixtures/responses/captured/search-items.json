@@ -1,0 +1,562 @@
+{
+  "searchResult": {
+    "items": [
+      {
+        "asin": "B000000001",
+        "browseNodeInfo": {
+          "browseNodes": [
+            {
+              "ancestor": {
+                "ancestor": {
+                  "ancestor": {
+                    "ancestor": {
+                      "contextFreeName": "家電＆カメラ",
+                      "displayName": "家電＆カメラ",
+                      "id": "3210981"
+                    },
+                    "contextFreeName": "家電＆カメラ",
+                    "displayName": "カテゴリー別",
+                    "id": "3210991"
+                  },
+                  "contextFreeName": "イヤホン・ヘッドホン",
+                  "displayName": "イヤホン・ヘッドホン",
+                  "id": "7251477051"
+                },
+                "contextFreeName": "イヤホン・ヘッドホン本体",
+                "displayName": "イヤホン・ヘッドホン本体",
+                "id": "3477981"
+              },
+              "contextFreeName": "イヤホン",
+              "displayName": "イヤホン",
+              "id": "6061792051",
+              "isRoot": false,
+              "salesRank": 2
+            },
+            {
+              "ancestor": {
+                "ancestor": {
+                  "ancestor": {
+                    "ancestor": {
+                      "ancestor": {
+                        "ancestor": {
+                          "contextFreeName": "楽器・音響機器",
+                          "displayName": "楽器・音響機器",
+                          "id": "2123629051"
+                        },
+                        "contextFreeName": "Arborist Merchandising Root",
+                        "displayName": "Arborist Merchandising Root",
+                        "id": "23297627051"
+                      },
+                      "contextFreeName": "Self Service",
+                      "displayName": "Self Service",
+                      "id": "2141358051"
+                    },
+                    "contextFreeName": "Special Features Stores",
+                    "displayName": "Special Features Stores",
+                    "id": "2141410051"
+                  },
+                  "contextFreeName": "0178daaa-e95f-4502-b7b1-6dd65008d3de_0",
+                  "displayName": "0178daaa-e95f-4502-b7b1-6dd65008d3de_0",
+                  "id": "23297629051"
+                },
+                "contextFreeName": "0178daaa-e95f-4502-b7b1-6dd65008d3de_9101",
+                "displayName": "0178daaa-e95f-4502-b7b1-6dd65008d3de_9101",
+                "id": "23297673051"
+              },
+              "contextFreeName": " Musical Instruments - AmazonGlobal free shipping",
+              "displayName": " Musical Instruments - AmazonGlobal free shipping",
+              "id": "5830546051",
+              "isRoot": false
+            }
+          ],
+          "websiteSalesRank": {
+            "salesRank": 6
+          }
+        },
+        "detailPageURL": "https://www.amazon.co.jp/dp/B000000001?tag=example-22&linkCode=osi&th=1&psc=1",
+        "images": {
+          "primary": {
+            "large": {
+              "height": 500,
+              "url": "https://m.media-amazon.com/images/I/example01._SL500_.jpg",
+              "width": 400
+            },
+            "medium": {
+              "height": 160,
+              "url": "https://m.media-amazon.com/images/I/example01._SL160_.jpg",
+              "width": 128
+            },
+            "small": {
+              "height": 75,
+              "url": "https://m.media-amazon.com/images/I/example01._SL75_.jpg",
+              "width": 60
+            }
+          },
+          "variants": [
+            {
+              "large": {
+                "height": 500,
+                "url": "https://m.media-amazon.com/images/I/example02._SL500_.jpg",
+                "width": 333
+              },
+              "medium": {
+                "height": 160,
+                "url": "https://m.media-amazon.com/images/I/example02._SL160_.jpg",
+                "width": 106
+              },
+              "small": {
+                "height": 75,
+                "url": "https://m.media-amazon.com/images/I/example02._SL75_.jpg",
+                "width": 49
+              }
+            }
+          ]
+        },
+        "itemInfo": {
+          "byLineInfo": {
+            "brand": {
+              "displayValue": "Soundcore",
+              "label": "Brand",
+              "locale": "ja_JP"
+            },
+            "manufacturer": {
+              "displayValue": "Anker",
+              "label": "Manufacturer",
+              "locale": "ja_JP"
+            }
+          },
+          "classifications": {
+            "binding": {
+              "displayValue": "エレクトロニクス",
+              "label": "Binding",
+              "locale": "ja_JP"
+            },
+            "productGroup": {
+              "displayValue": "楽器",
+              "label": "ProductGroup",
+              "locale": "ja_JP"
+            }
+          },
+          "externalIds": {
+            "eans": {
+              "displayValues": [
+                "0000000000001"
+              ],
+              "label": "EAN",
+              "locale": "en_US"
+            },
+            "upcs": {
+              "displayValues": [
+                "0000000000001"
+              ],
+              "label": "UPC",
+              "locale": "en_US"
+            }
+          },
+          "features": {
+            "displayValues": [
+              "Features 1",
+              "Features 2"
+            ],
+            "label": "Features",
+            "locale": "ja_JP"
+          },
+          "manufactureInfo": {
+            "itemPartNumber": {
+              "displayValue": "MODEL01",
+              "label": "PartNumber",
+              "locale": "en_US"
+            },
+            "model": {
+              "displayValue": "MODEL01",
+              "label": "Model",
+              "locale": "en_US"
+            },
+            "warranty": {
+              "displayValue": "Warranty 1",
+              "label": "Warranty",
+              "locale": "ja_JP"
+            }
+          },
+          "productInfo": {
+            "color": {
+              "displayValue": "ブラック",
+              "label": "Color",
+              "locale": "ja_JP"
+            },
+            "itemDimensions": {
+              "height": {
+                "displayValue": 1.153541,
+                "label": "Height",
+                "locale": "ja_JP",
+                "unit": "インチ"
+              },
+              "length": {
+                "displayValue": 2.263775,
+                "label": "Length",
+                "locale": "ja_JP",
+                "unit": "インチ"
+              },
+              "width": {
+                "displayValue": 2.263775,
+                "label": "Width",
+                "locale": "ja_JP",
+                "unit": "インチ"
+              }
+            },
+            "unitCount": {
+              "displayValue": 1,
+              "label": "NumberOfItems",
+              "locale": "en_US"
+            }
+          },
+          "title": {
+            "displayValue": "Title 1",
+            "label": "Title",
+            "locale": "ja_JP"
+          }
+        },
+        "offersV2": {
+          "listings": [
+            {
+              "availability": {
+                "maxOrderQuantity": 3,
+                "message": "在庫あり。",
+                "minOrderQuantity": 1,
+                "type": "IN_STOCK"
+              },
+              "condition": {
+                "conditionNote": "",
+                "subCondition": "Unknown",
+                "value": "New"
+              },
+              "dealDetails": {
+                "accessType": "ALL",
+                "badge": "ブラックフライデーセール",
+                "endTime": "2026-12-07T14:59:59Z",
+                "startTime": "2026-11-26T15:00:00Z"
+              },
+              "isBuyBoxWinner": true,
+              "loyaltyPoints": {
+                "points": 45
+              },
+              "merchantInfo": {
+                "id": "AEXAMPLEMERCHANT01",
+                "name": "AnkerDirect"
+              },
+              "price": {
+                "money": {
+                  "amount": 4490,
+                  "currency": "JPY",
+                  "displayAmount": "￥4,490"
+                },
+                "savingBasis": {
+                  "money": {
+                    "amount": 5990,
+                    "currency": "JPY",
+                    "displayAmount": "￥5,990"
+                  },
+                  "savingBasisType": "LIST_PRICE",
+                  "savingBasisTypeLabel": "参考価格:"
+                },
+                "savings": {
+                  "money": {
+                    "amount": 1500,
+                    "currency": "JPY",
+                    "displayAmount": "￥1,500"
+                  },
+                  "percentage": 25
+                }
+              },
+              "violatesMAP": false
+            }
+          ]
+        },
+        "parentASIN": "B000000002"
+      },
+      {
+        "asin": "B000000003",
+        "browseNodeInfo": {
+          "browseNodes": [
+            {
+              "ancestor": {
+                "ancestor": {
+                  "ancestor": {
+                    "ancestor": {
+                      "contextFreeName": "家電＆カメラ",
+                      "displayName": "家電＆カメラ",
+                      "id": "3210981"
+                    },
+                    "contextFreeName": "家電＆カメラ",
+                    "displayName": "カテゴリー別",
+                    "id": "3210991"
+                  },
+                  "contextFreeName": "イヤホン・ヘッドホン",
+                  "displayName": "イヤホン・ヘッドホン",
+                  "id": "7251477051"
+                },
+                "contextFreeName": "イヤホン・ヘッドホン本体",
+                "displayName": "イヤホン・ヘッドホン本体",
+                "id": "3477981"
+              },
+              "contextFreeName": "イヤホン",
+              "displayName": "イヤホン",
+              "id": "6061792051",
+              "isRoot": false,
+              "salesRank": 1
+            },
+            {
+              "ancestor": {
+                "ancestor": {
+                  "ancestor": {
+                    "ancestor": {
+                      "ancestor": {
+                        "ancestor": {
+                          "contextFreeName": "楽器・音響機器",
+                          "displayName": "楽器・音響機器",
+                          "id": "2123629051"
+                        },
+                        "contextFreeName": "Arborist Merchandising Root",
+                        "displayName": "Arborist Merchandising Root",
+                        "id": "23297627051"
+                      },
+                      "contextFreeName": "Self Service",
+                      "displayName": "Self Service",
+                      "id": "2141358051"
+                    },
+                    "contextFreeName": "Special Features Stores",
+                    "displayName": "Special Features Stores",
+                    "id": "2141410051"
+                  },
+                  "contextFreeName": "0178daaa-e95f-4502-b7b1-6dd65008d3de_0",
+                  "displayName": "0178daaa-e95f-4502-b7b1-6dd65008d3de_0",
+                  "id": "23297629051"
+                },
+                "contextFreeName": "0178daaa-e95f-4502-b7b1-6dd65008d3de_9101",
+                "displayName": "0178daaa-e95f-4502-b7b1-6dd65008d3de_9101",
+                "id": "23297673051"
+              },
+              "contextFreeName": " Musical Instruments - AmazonGlobal free shipping",
+              "displayName": " Musical Instruments - AmazonGlobal free shipping",
+              "id": "5830546051",
+              "isRoot": false
+            }
+          ],
+          "websiteSalesRank": {
+            "salesRank": 3
+          }
+        },
+        "detailPageURL": "https://www.amazon.co.jp/dp/B000000003?tag=example-22&linkCode=osi&th=1&psc=1",
+        "images": {
+          "primary": {
+            "large": {
+              "height": 500,
+              "url": "https://m.media-amazon.com/images/I/example03._SL500_.jpg",
+              "width": 500
+            },
+            "medium": {
+              "height": 160,
+              "url": "https://m.media-amazon.com/images/I/example03._SL160_.jpg",
+              "width": 160
+            },
+            "small": {
+              "height": 75,
+              "url": "https://m.media-amazon.com/images/I/example03._SL75_.jpg",
+              "width": 75
+            }
+          },
+          "variants": [
+            {
+              "large": {
+                "height": 500,
+                "url": "https://m.media-amazon.com/images/I/example04._SL500_.jpg",
+                "width": 500
+              },
+              "medium": {
+                "height": 160,
+                "url": "https://m.media-amazon.com/images/I/example04._SL160_.jpg",
+                "width": 160
+              },
+              "small": {
+                "height": 75,
+                "url": "https://m.media-amazon.com/images/I/example04._SL75_.jpg",
+                "width": 75
+              }
+            }
+          ]
+        },
+        "itemInfo": {
+          "byLineInfo": {
+            "brand": {
+              "displayValue": "Soundcore",
+              "label": "Brand",
+              "locale": "ja_JP"
+            },
+            "manufacturer": {
+              "displayValue": "Anker",
+              "label": "Manufacturer",
+              "locale": "ja_JP"
+            }
+          },
+          "classifications": {
+            "binding": {
+              "displayValue": "エレクトロニクス",
+              "label": "Binding",
+              "locale": "ja_JP"
+            },
+            "productGroup": {
+              "displayValue": "楽器",
+              "label": "ProductGroup",
+              "locale": "ja_JP"
+            }
+          },
+          "externalIds": {
+            "eans": {
+              "displayValues": [
+                "0000000000002"
+              ],
+              "label": "EAN",
+              "locale": "en_US"
+            },
+            "upcs": {
+              "displayValues": [
+                "0000000000002"
+              ],
+              "label": "UPC",
+              "locale": "en_US"
+            }
+          },
+          "features": {
+            "displayValues": [
+              "Features 3",
+              "Features 4"
+            ],
+            "label": "Features",
+            "locale": "ja_JP"
+          },
+          "manufactureInfo": {
+            "itemPartNumber": {
+              "displayValue": "MODEL02",
+              "label": "PartNumber",
+              "locale": "en_US"
+            },
+            "model": {
+              "displayValue": "MODEL02",
+              "label": "Model",
+              "locale": "en_US"
+            },
+            "warranty": {
+              "displayValue": "Warranty 1",
+              "label": "Warranty",
+              "locale": "ja_JP"
+            }
+          },
+          "productInfo": {
+            "color": {
+              "displayValue": "ミッドナイトブラック",
+              "label": "Color",
+              "locale": "ja_JP"
+            },
+            "itemDimensions": {
+              "weight": {
+                "displayValue": 0.4629707502,
+                "label": "Weight",
+                "locale": "ja_JP",
+                "unit": "ポンド"
+              }
+            },
+            "unitCount": {
+              "displayValue": 1,
+              "label": "NumberOfItems",
+              "locale": "en_US"
+            }
+          },
+          "title": {
+            "displayValue": "Title 2",
+            "label": "Title",
+            "locale": "ja_JP"
+          }
+        },
+        "offersV2": {
+          "listings": [
+            {
+              "availability": {
+                "maxOrderQuantity": 1,
+                "message": "在庫あり。",
+                "minOrderQuantity": 1,
+                "type": "IN_STOCK"
+              },
+              "condition": {
+                "conditionNote": "",
+                "subCondition": "Unknown",
+                "value": "New"
+              },
+              "dealDetails": {
+                "accessType": "ALL",
+                "badge": "ブラックフライデーセール",
+                "endTime": "2026-12-07T14:59:59Z",
+                "startTime": "2026-11-26T15:00:00Z"
+              },
+              "isBuyBoxWinner": true,
+              "loyaltyPoints": {
+                "points": 100
+              },
+              "merchantInfo": {
+                "id": "AEXAMPLEMERCHANT01",
+                "name": "AnkerDirect"
+              },
+              "price": {
+                "money": {
+                  "amount": 9990,
+                  "currency": "JPY",
+                  "displayAmount": "￥9,990"
+                },
+                "savingBasis": {
+                  "money": {
+                    "amount": 14990,
+                    "currency": "JPY",
+                    "displayAmount": "￥14,990"
+                  },
+                  "savingBasisType": "LIST_PRICE",
+                  "savingBasisTypeLabel": "参考価格:"
+                },
+                "savings": {
+                  "money": {
+                    "amount": 5000,
+                    "currency": "JPY",
+                    "displayAmount": "￥5,000"
+                  },
+                  "percentage": 33
+                }
+              },
+              "violatesMAP": false
+            }
+          ]
+        },
+        "parentASIN": "B000000004"
+      }
+    ],
+    "searchRefinements": {
+      "searchIndex": {
+        "bins": [
+          {
+            "displayName": "DIY・工具・ガーデン",
+            "id": "ToolsAndHomeImprovement"
+          },
+          {
+            "displayName": "おもちゃ",
+            "id": "Toys"
+          },
+          {
+            "displayName": "ゲーム",
+            "id": "VideoGames"
+          }
+        ],
+        "displayName": "Department",
+        "id": "SearchIndex"
+      }
+    },
+    "searchURL": "https://www.amazon.co.jp/s?k=%E3%83%AF%E3%82%A4%E3%83%A4%E3%83%AC%E3%82%B9%E3%82%A4%E3%83%A4%E3%83%9B%E3%83%B3&rh=p_n_availability%3A2227306051&tag=example-22&linkCode=osi",
+    "totalResultCount": 462
+  }
+}

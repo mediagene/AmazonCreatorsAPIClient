@@ -1,0 +1,522 @@
+{
+  "variationsResult": {
+    "items": [
+      {
+        "asin": "B000000001",
+        "browseNodeInfo": {
+          "browseNodes": [
+            {
+              "ancestor": {
+                "ancestor": {
+                  "ancestor": {
+                    "ancestor": {
+                      "contextFreeName": "ファッション",
+                      "displayName": "ファッション",
+                      "id": "2229202051"
+                    },
+                    "contextFreeName": "ファッション",
+                    "displayName": "カテゴリー別",
+                    "id": "2229203051"
+                  },
+                  "contextFreeName": "メンズファッション",
+                  "displayName": "メンズ",
+                  "id": "2230005051"
+                },
+                "contextFreeName": "メンズ服＆ファッション小物",
+                "displayName": "服＆ファッション小物",
+                "id": "2131417051"
+              },
+              "contextFreeName": "メンズコート・ジャケット",
+              "displayName": "コート・ジャケット",
+              "id": "2131419051",
+              "isRoot": false,
+              "salesRank": 16
+            },
+            {
+              "ancestor": {
+                "ancestor": {
+                  "ancestor": {
+                    "ancestor": {
+                      "ancestor": {
+                        "ancestor": {
+                          "ancestor": {
+                            "contextFreeName": "ファッション",
+                            "displayName": "ファッション",
+                            "id": "2229202051"
+                          },
+                          "contextFreeName": "Arborist Merchandising Root",
+                          "displayName": "Arborist Merchandising Root",
+                          "id": "23302734051"
+                        },
+                        "contextFreeName": "Self Service",
+                        "displayName": "Self Service",
+                        "id": "2231359051"
+                      },
+                      "contextFreeName": "Custom Stores",
+                      "displayName": "Custom Stores",
+                      "id": "2231360051"
+                    },
+                    "contextFreeName": "1f70e1f4-5b6e-4a98-a603-4ab6389c5a41_0",
+                    "displayName": "1f70e1f4-5b6e-4a98-a603-4ab6389c5a41_0",
+                    "id": "23302740051"
+                  },
+                  "contextFreeName": "メンズ ファッション",
+                  "displayName": "メンズ ファッション",
+                  "id": "2231422051"
+                },
+                "contextFreeName": "小さいサイズ",
+                "displayName": "小さいサイズ",
+                "id": "2313668051"
+              },
+              "contextFreeName": "服",
+              "displayName": "服",
+              "id": "2313669051",
+              "isRoot": false
+            }
+          ],
+          "websiteSalesRank": {
+            "salesRank": 1869
+          }
+        },
+        "detailPageURL": "https://www.amazon.co.jp/dp/B000000001?tag=example-22&linkCode=ogv&th=1&psc=1",
+        "images": {
+          "primary": {
+            "large": {
+              "height": 500,
+              "url": "https://m.media-amazon.com/images/I/example01._SL500_.jpg",
+              "width": 417
+            },
+            "medium": {
+              "height": 160,
+              "url": "https://m.media-amazon.com/images/I/example01._SL160_.jpg",
+              "width": 133
+            },
+            "small": {
+              "height": 75,
+              "url": "https://m.media-amazon.com/images/I/example01._SL75_.jpg",
+              "width": 62
+            }
+          },
+          "variants": [
+            {
+              "large": {
+                "height": 500,
+                "url": "https://m.media-amazon.com/images/I/example02._SL500_.jpg",
+                "width": 417
+              },
+              "medium": {
+                "height": 160,
+                "url": "https://m.media-amazon.com/images/I/example02._SL160_.jpg",
+                "width": 133
+              },
+              "small": {
+                "height": 75,
+                "url": "https://m.media-amazon.com/images/I/example02._SL75_.jpg",
+                "width": 62
+              }
+            }
+          ]
+        },
+        "itemInfo": {
+          "byLineInfo": {
+            "brand": {
+              "displayValue": "Tommy Hilfiger",
+              "label": "Brand",
+              "locale": "ja_JP"
+            },
+            "manufacturer": {
+              "displayValue": "Tommy Hilfiger",
+              "label": "Manufacturer",
+              "locale": "ja_JP"
+            }
+          },
+          "classifications": {
+            "binding": {
+              "displayValue": "ウェア&シューズ",
+              "label": "Binding",
+              "locale": "ja_JP"
+            },
+            "productGroup": {
+              "displayValue": "ウェア&シューズ",
+              "label": "ProductGroup",
+              "locale": "ja_JP"
+            }
+          },
+          "features": {
+            "displayValues": [
+              "Features 1",
+              "Features 2"
+            ],
+            "label": "Features",
+            "locale": "ja_JP"
+          },
+          "manufactureInfo": {
+            "itemPartNumber": {
+              "displayValue": "MODEL01",
+              "label": "PartNumber",
+              "locale": "en_US"
+            },
+            "model": {
+              "displayValue": "MODEL01",
+              "label": "Model",
+              "locale": "en_US"
+            }
+          },
+          "productInfo": {
+            "color": {
+              "displayValue": "ネイビーFAP",
+              "label": "Color",
+              "locale": "ja_JP"
+            },
+            "size": {
+              "displayValue": "S",
+              "label": "Size",
+              "locale": "ja_JP"
+            }
+          },
+          "title": {
+            "displayValue": "Title 1",
+            "label": "Title",
+            "locale": "ja_JP"
+          }
+        },
+        "offersV2": {
+          "listings": [
+            {
+              "availability": {
+                "maxOrderQuantity": 30,
+                "message": "在庫あり。",
+                "minOrderQuantity": 1,
+                "type": "IN_STOCK"
+              },
+              "condition": {
+                "conditionNote": "",
+                "subCondition": "Unknown",
+                "value": "New"
+              },
+              "dealDetails": {
+                "accessType": "ALL",
+                "badge": "日替わり目玉商品",
+                "endTime": "2026-12-07T14:59:59Z",
+                "startTime": "2026-11-30T15:00:00Z"
+              },
+              "isBuyBoxWinner": true,
+              "loyaltyPoints": {
+                "points": 0
+              },
+              "merchantInfo": {
+                "id": "AEXAMPLEMERCHANT01",
+                "name": "【公式】TOMMY HILFIGER オフィシャルストア"
+              },
+              "price": {
+                "money": {
+                  "amount": 12870,
+                  "currency": "JPY",
+                  "displayAmount": "￥12,870"
+                },
+                "savingBasis": {
+                  "money": {
+                    "amount": 19800,
+                    "currency": "JPY",
+                    "displayAmount": "￥19,800"
+                  },
+                  "savingBasisType": "LIST_PRICE",
+                  "savingBasisTypeLabel": "参考価格:"
+                },
+                "savings": {
+                  "money": {
+                    "amount": 6930,
+                    "currency": "JPY",
+                    "displayAmount": "￥6,930"
+                  },
+                  "percentage": 35
+                }
+              },
+              "violatesMAP": false
+            }
+          ]
+        },
+        "parentASIN": "B000000002",
+        "variationAttributes": [
+          {
+            "name": "size_name",
+            "value": "S"
+          },
+          {
+            "name": "color_name",
+            "value": "ネイビーFAP"
+          }
+        ]
+      },
+      {
+        "asin": "B000000003",
+        "browseNodeInfo": {
+          "browseNodes": [
+            {
+              "ancestor": {
+                "ancestor": {
+                  "ancestor": {
+                    "ancestor": {
+                      "contextFreeName": "ファッション",
+                      "displayName": "ファッション",
+                      "id": "2229202051"
+                    },
+                    "contextFreeName": "ファッション",
+                    "displayName": "カテゴリー別",
+                    "id": "2229203051"
+                  },
+                  "contextFreeName": "メンズファッション",
+                  "displayName": "メンズ",
+                  "id": "2230005051"
+                },
+                "contextFreeName": "メンズ服＆ファッション小物",
+                "displayName": "服＆ファッション小物",
+                "id": "2131417051"
+              },
+              "contextFreeName": "メンズコート・ジャケット",
+              "displayName": "コート・ジャケット",
+              "id": "2131419051",
+              "isRoot": false,
+              "salesRank": 16
+            },
+            {
+              "ancestor": {
+                "ancestor": {
+                  "ancestor": {
+                    "ancestor": {
+                      "ancestor": {
+                        "ancestor": {
+                          "ancestor": {
+                            "contextFreeName": "ファッション",
+                            "displayName": "ファッション",
+                            "id": "2229202051"
+                          },
+                          "contextFreeName": "Arborist Merchandising Root",
+                          "displayName": "Arborist Merchandising Root",
+                          "id": "23302734051"
+                        },
+                        "contextFreeName": "Self Service",
+                        "displayName": "Self Service",
+                        "id": "2231359051"
+                      },
+                      "contextFreeName": "Custom Stores",
+                      "displayName": "Custom Stores",
+                      "id": "2231360051"
+                    },
+                    "contextFreeName": "1f70e1f4-5b6e-4a98-a603-4ab6389c5a41_0",
+                    "displayName": "1f70e1f4-5b6e-4a98-a603-4ab6389c5a41_0",
+                    "id": "23302740051"
+                  },
+                  "contextFreeName": "メンズ ファッション",
+                  "displayName": "メンズ ファッション",
+                  "id": "2231422051"
+                },
+                "contextFreeName": "小さいサイズ",
+                "displayName": "小さいサイズ",
+                "id": "2313668051"
+              },
+              "contextFreeName": "服",
+              "displayName": "服",
+              "id": "2313669051",
+              "isRoot": false
+            }
+          ],
+          "websiteSalesRank": {
+            "salesRank": 1869
+          }
+        },
+        "detailPageURL": "https://www.amazon.co.jp/dp/B000000003?tag=example-22&linkCode=ogv&th=1&psc=1",
+        "images": {
+          "primary": {
+            "large": {
+              "height": 500,
+              "url": "https://m.media-amazon.com/images/I/example03._SL500_.jpg",
+              "width": 417
+            },
+            "medium": {
+              "height": 160,
+              "url": "https://m.media-amazon.com/images/I/example03._SL160_.jpg",
+              "width": 133
+            },
+            "small": {
+              "height": 75,
+              "url": "https://m.media-amazon.com/images/I/example03._SL75_.jpg",
+              "width": 62
+            }
+          },
+          "variants": [
+            {
+              "large": {
+                "height": 500,
+                "url": "https://m.media-amazon.com/images/I/example04._SL500_.jpg",
+                "width": 417
+              },
+              "medium": {
+                "height": 160,
+                "url": "https://m.media-amazon.com/images/I/example04._SL160_.jpg",
+                "width": 133
+              },
+              "small": {
+                "height": 75,
+                "url": "https://m.media-amazon.com/images/I/example04._SL75_.jpg",
+                "width": 62
+              }
+            }
+          ]
+        },
+        "itemInfo": {
+          "byLineInfo": {
+            "brand": {
+              "displayValue": "Tommy Hilfiger",
+              "label": "Brand",
+              "locale": "ja_JP"
+            },
+            "manufacturer": {
+              "displayValue": "Tommy Hilfiger",
+              "label": "Manufacturer",
+              "locale": "ja_JP"
+            }
+          },
+          "classifications": {
+            "binding": {
+              "displayValue": "ウェア&シューズ",
+              "label": "Binding",
+              "locale": "ja_JP"
+            },
+            "productGroup": {
+              "displayValue": "ウェア&シューズ",
+              "label": "ProductGroup",
+              "locale": "ja_JP"
+            }
+          },
+          "features": {
+            "displayValues": [
+              "Features 1",
+              "Features 2"
+            ],
+            "label": "Features",
+            "locale": "ja_JP"
+          },
+          "manufactureInfo": {
+            "itemPartNumber": {
+              "displayValue": "MODEL01",
+              "label": "PartNumber",
+              "locale": "en_US"
+            },
+            "model": {
+              "displayValue": "MODEL01",
+              "label": "Model",
+              "locale": "en_US"
+            }
+          },
+          "productInfo": {
+            "color": {
+              "displayValue": "ブラックBDS",
+              "label": "Color",
+              "locale": "ja_JP"
+            },
+            "size": {
+              "displayValue": "S",
+              "label": "Size",
+              "locale": "ja_JP"
+            }
+          },
+          "title": {
+            "displayValue": "Title 2",
+            "label": "Title",
+            "locale": "ja_JP"
+          }
+        },
+        "offersV2": {
+          "listings": [
+            {
+              "availability": {
+                "maxOrderQuantity": 30,
+                "message": "在庫あり。",
+                "minOrderQuantity": 1,
+                "type": "IN_STOCK"
+              },
+              "condition": {
+                "conditionNote": "",
+                "subCondition": "Unknown",
+                "value": "New"
+              },
+              "dealDetails": {
+                "accessType": "ALL",
+                "badge": "日替わり目玉商品",
+                "endTime": "2026-12-07T14:59:59Z",
+                "startTime": "2026-11-30T15:00:00Z"
+              },
+              "isBuyBoxWinner": true,
+              "loyaltyPoints": {
+                "points": 0
+              },
+              "merchantInfo": {
+                "id": "AEXAMPLEMERCHANT01",
+                "name": "【公式】TOMMY HILFIGER オフィシャルストア"
+              },
+              "price": {
+                "money": {
+                  "amount": 12870,
+                  "currency": "JPY",
+                  "displayAmount": "￥12,870"
+                },
+                "savingBasis": {
+                  "money": {
+                    "amount": 19800,
+                    "currency": "JPY",
+                    "displayAmount": "￥19,800"
+                  },
+                  "savingBasisType": "LIST_PRICE",
+                  "savingBasisTypeLabel": "参考価格:"
+                },
+                "savings": {
+                  "money": {
+                    "amount": 6930,
+                    "currency": "JPY",
+                    "displayAmount": "￥6,930"
+                  },
+                  "percentage": 35
+                }
+              },
+              "violatesMAP": false
+            }
+          ]
+        },
+        "parentASIN": "B000000002",
+        "variationAttributes": [
+          {
+            "name": "size_name",
+            "value": "S"
+          },
+          {
+            "name": "color_name",
+            "value": "ブラックBDS"
+          }
+        ]
+      }
+    ],
+    "variationSummary": {
+      "pageCount": 1,
+      "variationCount": 3,
+      "variationDimensions": [
+        {
+          "displayName": "サイズ",
+          "name": "size_name",
+          "values": [
+            "S",
+            "M"
+          ]
+        },
+        {
+          "displayName": "色",
+          "name": "color_name",
+          "values": [
+            "ネイビーFAP",
+            "ブラックBDS"
+          ]
+        }
+      ]
+    }
+  }
+}
